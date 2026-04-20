@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hades 2 — Keepsakes Tracker</title>
+  <style>
+    :root {
+      --bg: #0d0d1a;
+      --card-bg: #1a1a2e;
+      --card-border: #2e2e50;
+      --card-collected: #1a2e1a;
+      --card-collected-border: #3a6b3a;
+      --purple: #9b59b6;
+      --purple-light: #c39bd3;
+      --gold: #f1c40f;
+      --gold-dim: #8a7022;
+      --green: #27ae60;
+      --text: #e8e0f0;
+      --text-dim: #8880a0;
+      --tooltip-bg: #0a0a18;
+      --tooltip-border: #9b59b6;
+      --star-active: #c39bd3;
+      --star-inactive: #3a3a5a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+      padding: 24px 16px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: var(--purple-light);
+      letter-spacing: 0.08em;
+      text-shadow: 0 0 20px rgba(155, 89, 182, 0.5);
+    }
+
+    header p {
+      color: var(--text-dim);
+      margin-top: 6px;
+      font-size: 0.9rem;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .lang-toggle {
+      display: flex;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .lang-btn {
+      padding: 8px 18px;
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .progress-bar-wrap {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      overflow: hidden;
+      width: 240px;
+      height: 28px;
+      position: relative;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--purple), #6c3483);
+      transition: width 0.4s ease;
+    }
+
+    .progress-label {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+    }
+
+    .btn-reset {
+      padding: 8px 16px;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-dim);
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+
+    .btn-reset:hover {
+      border-color: var(--purple);
+      color: var(--purple-light);
+    }
+
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 6px 14px;
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      background: transparent;
+      color: var(--text-dim);
+      cursor: pointer;
+      font-size: 0.82rem;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active {
+      border-color: var(--purple);
+      color: var(--purple-light);
+      background: rgba(155, 89, 182, 0.12);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 10px;
+      padding: 12px 10px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card:hover {
+      border-color: var(--purple);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(155, 89, 182, 0.25);
+    }
+
+    .card.collected {
+      background: var(--card-collected);
+      border-color: var(--card-collected-border);
+    }
+
+    .card.collected:hover {
+      border-color: var(--green);
+      box-shadow: 0 4px 16px rgba(39, 174, 96, 0.2);
+    }
+
+    .card.hidden { display: none; }
+
+    .card-icon {
+      font-size: 2rem;
+      line-height: 1;
+      filter: drop-shadow(0 0 6px rgba(155, 89, 182, 0.4));
+    }
+
+    .card.collected .card-icon {
+      filter: drop-shadow(0 0 6px rgba(39, 174, 96, 0.5));
+    }
+
+    .card-name {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-align: center;
+      color: var(--purple-light);
+      line-height: 1.3;
+    }
+
+    .card.collected .card-name {
+      color: #7dcea0;
+    }
+
+    .card-from {
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      text-align: center;
+    }
+
+    .stars {
+      display: flex;
+      gap: 2px;
+    }
+
+    .star {
+      width: 10px;
+      height: 10px;
+      background: var(--star-inactive);
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+      transition: background 0.2s;
+    }
+
+    .card.collected .star { background: var(--star-active); }
+
+    .check-mark {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      font-size: 0.85rem;
+      color: var(--green);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .card.collected .check-mark { opacity: 1; }
+
+    /* Tooltip */
+    .tooltip {
+      visibility: hidden;
+      opacity: 0;
+      position: fixed;
+      z-index: 1000;
+      width: 280px;
+      background: var(--tooltip-bg);
+      border: 1px solid var(--tooltip-border);
+      border-radius: 10px;
+      padding: 14px;
+      pointer-events: none;
+      transition: opacity 0.15s;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.8);
+    }
+
+    .tooltip.visible {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .tooltip-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--purple-light);
+      margin-bottom: 4px;
+    }
+
+    .tooltip-from {
+      font-size: 0.78rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .tooltip-effect {
+      font-size: 0.82rem;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .tooltip-how {
+      font-size: 0.78rem;
+      color: #85c1e9;
+      border-top: 1px solid #2e2e50;
+      padding-top: 8px;
+      line-height: 1.5;
+    }
+
+    .tooltip-how strong {
+      color: var(--gold);
+    }
+
+    .tooltip-collected-badge {
+      display: inline-block;
+      background: rgba(39,174,96,0.2);
+      border: 1px solid var(--green);
+      color: var(--green);
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1 id="title">Hades 2 — Keepsakes Tracker</h1>
+  <p id="subtitle">Натисни на сувенір щоб відмітити як зібраний</p>
+</header>
+
+<div class="controls">
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('uk')">🇺🇦 УКР</button>
+    <button class="lang-btn" onclick="setLang('en')">🇬🇧 ENG</button>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar" id="progressBar" style="width:0%"></div>
+    <span class="progress-label" id="progressLabel">0 / 33</span>
+  </div>
+  <button class="btn-reset" onclick="resetAll()" id="btnReset">Скинути все</button>
+</div>
+
+<div class="filter-tabs">
+  <button class="filter-btn active" onclick="setFilter('all')" id="f-all" data-uk="Всі" data-en="All">Всі</button>
+  <button class="filter-btn" onclick="setFilter('pending')" id="f-pending" data-uk="Не зібрані" data-en="Not collected">Не зібрані</button>
+  <button class="filter-btn" onclick="setFilter('collected')" id="f-collected" data-uk="Зібрані" data-en="Collected">Зібрані</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="tooltip" id="tooltip">
+  <div class="tooltip-name" id="tt-name"></div>
+  <div class="tooltip-from" id="tt-from"></div>
+  <div id="tt-badge"></div>
+  <div class="tooltip-effect" id="tt-effect"></div>
+  <div class="tooltip-how" id="tt-how"></div>
+</div>
+
+<script>
+const KEEPSAKES = [
+  {
+    id: "silver_wheel",
+    icon: "⚙️",
+    en: { name: "Silver Wheel", from: "Hecate", location: "Crossroads", how: "Talk to Hecate at the Crossroads and build your relationship with her.", effect: "Gain +50/75/100/150 Max Magick this night." },
+    uk: { name: "Срібне Колесо", from: "Геката", location: "Перехрестя", how: "Поговоріть з Гекатою на Перехресті та підвищуйте рівень стосунків з нею.", effect: "Отримати +50/75/100/150 до максимального Маджику цієї ночі." }
+  },
+  {
+    id: "knuckle_bones",
+    icon: "🎲",
+    en: { name: "Knuckle Bones", from: "Odysseus", location: "Crossroads", how: "Talk to Odysseus at the Crossroads and build your relationship with him.", effect: "Reduces guardian health by 5–25% and decreases damage taken." },
+    uk: { name: "Кісточки", from: "Одіссей", location: "Перехрестя", how: "Поговоріть з Одіссеєм на Перехресті та підвищуйте рівень стосунків.", effect: "Зменшує здоров'я охоронця на 5–25% і знижує отримуваний урон." }
+  },
+  {
+    id: "luckier_tooth",
+    icon: "🦷",
+    en: { name: "Luckier Tooth", from: "Schelemeus", location: "Crossroads", how: "Talk to Schelemeus at the Crossroads and build your relationship.", effect: "Auto-restore up to 151 Life once per run after falling to 0." },
+    uk: { name: "Щасливий Зуб", from: "Шелемей", location: "Перехрестя", how: "Поговоріть з Шелемеєм на Перехресті та підвищуйте рівень стосунків.", effect: "Автоматично відновлює до 151 одиниці здоров'я один раз за забіг при смерті." }
+  },
+  {
+    id: "ghost_onion",
+    icon: "🧅",
+    en: { name: "Ghost Onion", from: "Dora", location: "Crossroads", how: "Talk to Dora (the ghost) at the Crossroads and befriend her.", effect: "Fully restore Life upon exiting locations (150 max healing total)." },
+    uk: { name: "Примарна Цибулина", from: "Дора", location: "Перехрестя", how: "Поговоріть з Дорою (привидом) на Перехресті та подружіться з нею.", effect: "Повністю відновлює здоров'я при виході з локацій (до 150 загального зцілення)." }
+  },
+  {
+    id: "evil_eye",
+    icon: "👁️",
+    en: { name: "Evil Eye", from: "Nemesis", location: "Crossroads", how: "Talk to Nemesis at the Crossroads and raise your relationship level.", effect: "Deal 20–40% more damage to the last foe that defeated you." },
+    uk: { name: "Зле Око", from: "Немесіда", location: "Перехрестя", how: "Поговоріть з Немесідою на Перехресті та підвищуйте рівень стосунків.", effect: "Наносить на 20–40% більше шкоди останньому ворогу, який вас переміг." }
+  },
+  {
+    id: "gold_purse",
+    icon: "💰",
+    en: { name: "Gold Purse", from: "Charon", location: "Charon's Shop", how: "Purchase from Charon's Shop or build relationship by spending Gold.", effect: "Gain +100/125/150/200 Gold Crowns this night." },
+    uk: { name: "Золотий Гаманець", from: "Харон", location: "Крамниця Харона", how: "Купіть у крамниці Харона або підвищуйте стосунки, витрачаючи золото.", effect: "Отримати +100/125/150/200 Золотих Корон цієї ночі." }
+  },
+  {
+    id: "engraved_pin",
+    icon: "📌",
+    en: { name: "Engraved Pin", from: "Moros", location: "Crossroads (post-incantation)", how: "Unlock Moros via the Altar of Ashes incantation, then talk to him at the Crossroads.", effect: "Become Doomed on first 0 HP; clear Doom for up to 90 healing." },
+    uk: { name: "Гравірована Шпилька", from: "Морос", location: "Перехрестя (після заклинання)", how: "Розблокуйте Мороса через заклинання на Вівтарі Попелу, потім поговоріть з ним.", effect: "При першому падінні до 0 HP отримуєте Прокляття; знімаючи його — до 90 HP зцілення." }
+  },
+  {
+    id: "discordant_bell",
+    icon: "🔔",
+    en: { name: "Discordant Bell", from: "Eris", location: "Crossroads", how: "Talk to Eris at the Crossroads and raise your relationship level.", effect: "Gain a damage bonus but take equivalent increased damage in return." },
+    uk: { name: "Дзвін Розбрату", from: "Еріда", location: "Перехрестя", how: "Поговоріть з Єридою на Перехресті та підвищуйте рівень стосунків.", effect: "Отримуєте бонус до шкоди, але й самі отримуєте більше шкоди." }
+  },
+  {
+    id: "metallic_droplet",
+    icon: "💧",
+    en: { name: "Metallic Droplet", from: "Hermes", location: "Boon encounter (Erebus)", how: "Receive Hermes as a boon during a run. He offers this keepsake to raise relationship.", effect: "You move, strike, and channel 20% faster for 400 seconds." },
+    uk: { name: "Металева Крапля", from: "Гермес", location: "Благодать (Ереб)", how: "Отримайте благодать Гермеса під час забігу. Він запропонує цей сувенір.", effect: "Ви рухаєтеся, атакуєте та концентруєтеся на 20% швидше протягом 400 секунд." }
+  },
+  {
+    id: "white_antler",
+    icon: "🦌",
+    en: { name: "White Antler", from: "Artemis", location: "Erebus Random Encounter", how: "Encounter Artemis randomly in Erebus during runs to build relationship.", effect: "Gain 20–50% crit damage but your max Life is limited to 30." },
+    uk: { name: "Біле Роги", from: "Артеміда", location: "Випадкова зустріч в Еребі", how: "Зустрічайте Артеміду випадково в Еребі під час забігів для підвищення стосунків.", effect: "Крит-шкода +20–50%, але максимальне здоров'я обмежене 30 одиницями." }
+  },
+  {
+    id: "moon_beam",
+    icon: "🌙",
+    en: { name: "Moon Beam", from: "Selene", location: "Boon encounter", how: "Receive Selene's boon during a run to meet her and build relationship.", effect: "Path of Stars grants 3–7 extra boon upgrades." },
+    uk: { name: "Місячний Промінь", from: "Селена", location: "Благодать", how: "Отримайте благодать Селени під час забігу, щоб зустрітися з нею.", effect: "Шлях Зірок надає на 3–7 додаткових покращень благодатей." }
+  },
+  {
+    id: "cloud_bangle",
+    icon: "⛅",
+    en: { name: "Cloud Bangle", from: "Zeus", location: "Boon encounter", how: "Receive Zeus's boon during a run to build relationship with him.", effect: "Rarify common/rare/epic Zeus blessings once this run." },
+    uk: { name: "Хмарний Браслет", from: "Зевс", location: "Благодать", how: "Отримайте благодать Зевса під час забігу для підвищення стосунків.", effect: "Підвищує рарітет благодатей Зевса один раз за забіг." }
+  },
+  {
+    id: "iridescent_fan",
+    icon: "🪭",
+    en: { name: "Iridescent Fan", from: "Hera", location: "Boon encounter (Surface)", how: "Receive Hera's boon during surface runs to build relationship.", effect: "Rarify Hera's blessings once this run." },
+    uk: { name: "Переливчастий Віяло", from: "Гера", location: "Благодать (Поверхня)", how: "Отримайте благодать Гери під час забігів на Поверхні.", effect: "Підвищує рарітет благодатей Гери один раз за забіг." }
+  },
+  {
+    id: "vivid_sea",
+    icon: "🌊",
+    en: { name: "Vivid Sea", from: "Poseidon", location: "Boon encounter (Surface)", how: "Receive Poseidon's boon during surface runs to build relationship.", effect: "Rarify Poseidon's blessings once this run." },
+    uk: { name: "Яскраве Море", from: "Посейдон", location: "Благодать (Поверхня)", how: "Отримайте благодать Посейдона під час забігів на Поверхні.", effect: "Підвищує рарітет благодатей Посейдона один раз за забіг." }
+  },
+  {
+    id: "barley_sheaf",
+    icon: "🌾",
+    en: { name: "Barley Sheaf", from: "Demeter", location: "Boon encounter (Surface)", how: "Receive Demeter's boon during surface runs to build relationship.", effect: "Rarify Demeter's blessings once this run." },
+    uk: { name: "Снопик Ячменю", from: "Деметра", location: "Благодать (Поверхня)", how: "Отримайте благодать Деметри під час забігів на Поверхні.", effect: "Підвищує рарітет благодатей Деметри один раз за забіг." }
+  },
+  {
+    id: "harmonic_photon",
+    icon: "☀️",
+    en: { name: "Harmonic Photon", from: "Apollo", location: "Boon encounter (Surface)", how: "Receive Apollo's boon during surface runs to build relationship.", effect: "Rarify Apollo's blessings once this run." },
+    uk: { name: "Гармонійний Фотон", from: "Аполлон", location: "Благодать (Поверхня)", how: "Отримайте благодать Аполлона під час забігів на Поверхні.", effect: "Підвищує рарітет благодатей Аполлона один раз за забіг." }
+  },
+  {
+    id: "beautiful_mirror",
+    icon: "🪞",
+    en: { name: "Beautiful Mirror", from: "Aphrodite", location: "Boon encounter (Surface)", how: "Receive Aphrodite's boon during surface runs to build relationship.", effect: "Rarify Aphrodite's blessings once this run." },
+    uk: { name: "Чарівне Дзеркало", from: "Афродіта", location: "Благодать (Поверхня)", how: "Отримайте благодать Афродіти під час забігів на Поверхні.", effect: "Підвищує рарітет благодатей Афродіти один раз за забіг." }
+  },
+  {
+    id: "adamant_shard",
+    icon: "🔧",
+    en: { name: "Adamant Shard", from: "Hephaestus", location: "Boon encounter (Surface)", how: "Receive Hephaestus's boon during surface runs to build relationship.", effect: "Rarify Hephaestus's blessings once this run." },
+    uk: { name: "Адамантовий Уламок", from: "Гефест", location: "Благодать (Поверхня)", how: "Отримайте благодать Гефеста під час забігів на Поверхні.", effect: "Підвищує рарітет благодатей Гефеста один раз за забіг." }
+  },
+  {
+    id: "everlasting_ember",
+    icon: "🔥",
+    en: { name: "Everlasting Ember", from: "Hestia", location: "Boon encounter (Surface)", how: "Receive Hestia's boon during surface runs to build relationship.", effect: "Rarify Hestia's blessings once this run." },
+    uk: { name: "Вічний Жар", from: "Гестія", location: "Благодать (Поверхня)", how: "Отримайте благодать Гестії під час забігів на Поверхні.", effect: "Підвищує рарітет благодатей Гестії один раз за забіг." }
+  },
+  {
+    id: "sword_hilt",
+    icon: "⚔️",
+    en: { name: "Sword Hilt", from: "Ares", location: "Boon encounter (Surface)", how: "Receive Ares's boon during surface runs to build relationship.", effect: "Rarify Ares's blessings once this run." },
+    uk: { name: "Руків'я Меча", from: "Арес", location: "Благодать (Поверхня)", how: "Отримайте благодать Ареса під час забігів на Поверхні.", effect: "Підвищує рарітет благодатей Ареса один раз за забіг." }
+  },
+  {
+    id: "gorgon_amulet",
+    icon: "🐍",
+    en: { name: "Gorgon Amulet", from: "Athena", location: "Boon encounter (Surface)", how: "Receive Athena's boon during surface runs to build relationship.", effect: "Athena appears once with at least a common boon when you have no defense boon." },
+    uk: { name: "Амулет Горгони", from: "Афіна", location: "Благодать (Поверхня)", how: "Отримайте благодать Афіни під час забігів на Поверхні.", effect: "Афіна з'явиться раз з благодаттю захисту, якщо у вас її немає." }
+  },
+  {
+    id: "fig_leaf",
+    icon: "🍃",
+    en: { name: "Fig Leaf", from: "Dionysus", location: "Boon encounter (Surface)", how: "Receive Dionysus's boon during surface runs to build relationship.", effect: "A single encounter in 1/2/3/4 region(s) may be blissfully free of enemies." },
+    uk: { name: "Листок Інжиру", from: "Діоніс", location: "Благодать (Поверхня)", how: "Отримайте благодать Діоніса під час забігів на Поверхні.", effect: "Одна кімната в 1/2/3/4 регіонах може бути вільна від ворогів." }
+  },
+  {
+    id: "silken_sash",
+    icon: "🎀",
+    en: { name: "Silken Sash", from: "Arachne", location: "Erebus — Companion Room", how: "Find Arachne's companion room in Erebus and build relationship over multiple runs.", effect: "Gain 30 Armor; gain 2–6 additional Armor after each location." },
+    uk: { name: "Шовковий Пояс", from: "Арахна", location: "Ереб — Кімната супутника", how: "Знайдіть кімнату супутника Арахни в Еребі та підвищуйте стосунки.", effect: "Отримати 30 Броні; після кожної локації +2–6 Броні." }
+  },
+  {
+    id: "aromatic_phial",
+    icon: "🧪",
+    en: { name: "Aromatic Phial", from: "Narcissus", location: "Oceanus — Companion Room", how: "Find Narcissus's companion room in Oceanus and build relationship.", effect: "Fountains restore 15% more Life; turn one boon to rare or epic rarity." },
+    uk: { name: "Ароматична Фіала", from: "Нарцис", location: "Океан — Кімната супутника", how: "Знайдіть кімнату Нарциса в Океані та підвищуйте стосунки.", effect: "Фонтани відновлюють на 15% більше; один бун стає рідкісним або епічним." }
+  },
+  {
+    id: "concave_stone",
+    icon: "🪨",
+    en: { name: "Concave Stone", from: "Echo", location: "Fields of Mourning — Companion Room", how: "Find Echo's companion room in the Fields of Mourning and build relationship.", effect: "25–100% chance to gain a second random boon after selecting one." },
+    uk: { name: "Ввігнутий Камінь", from: "Ехо", location: "Поля Скорботи — Кімната супутника", how: "Знайдіть кімнату Ехо на Полях Скорботи та підвищуйте стосунки.", effect: "25–100% шанс отримати другий випадковий бун після вибору першого." }
+  },
+  {
+    id: "lion_fang",
+    icon: "🦁",
+    en: { name: "Lion Fang", from: "Heracles", location: "City of Ephyra — Random Encounter", how: "Encounter Heracles randomly in the City of Ephyra and build relationship.", effect: "Deal 30–70% more damage; lose 5% bonus per encounter." },
+    uk: { name: "Ікло Лева", from: "Геракл", location: "Місто Єфіра — Випадкова зустріч", how: "Зустрічайте Геракла випадково в Місті Єфіра та підвищуйте стосунки.", effect: "Завдає на 30–70% більше шкоди; -5% бонус за кожну сутичку." }
+  },
+  {
+    id: "blackened_fleece",
+    icon: "🐑",
+    en: { name: "Blackened Fleece", from: "Medea", location: "City of Ephyra — Companion Room", how: "Find Medea's companion room in the City of Ephyra and build relationship.", effect: "After taking 250 damage, Omega moves deal 20–60% more damage." },
+    uk: { name: "Почорніле Руно", from: "Медея", location: "Місто Єфіра — Кімната супутника", how: "Знайдіть кімнату Медеї в Місті Єфіра та підвищуйте стосунки.", effect: "Після отримання 250 шкоди, Омега-удари завдають на 20–60% більше." }
+  },
+  {
+    id: "crystalline_figure",
+    icon: "💎",
+    en: { name: "Crystalline Figure", from: "Circe", location: "Rifts of Thessaly — Companion Room", how: "Find Circe's companion room in the Rifts of Thessaly and build relationship.", effect: "After the next guardian, activate 2 random Arcana cards." },
+    uk: { name: "Кристалева Фігурка", from: "Цирцея", location: "Розломи Фессалії — Кімната супутника", how: "Знайдіть кімнату Цирцеї в Розломах Фессалії та підвищуйте стосунки.", effect: "Після наступного охоронця активуються 2 випадкові карти Аркани." }
+  },
+  {
+    id: "experimental_hammer",
+    icon: "🔨",
+    en: { name: "Experimental Hammer", from: "Icarus", location: "Rifts of Thessaly / Crossroads", how: "Encounter Icarus in the Rifts of Thessaly or at the Crossroads and build relationship.", effect: "Gain a random Daedalus Hammer upgrade lasting 10–30 encounters." },
+    uk: { name: "Експериментальний Молот", from: "Ікар", location: "Розломи Фессалії / Перехрестя", how: "Зустріньте Ікара в Розломах Фессалії або на Перехресті та підвищуйте стосунки.", effect: "Отримуєте випадкове покращення Молота Дедала на 10–30 сутичок." }
+  },
+  {
+    id: "jeweled_pom",
+    icon: "🍎",
+    en: { name: "Jeweled Pom", from: "Hades & Persephone", location: "Post-game — Tartarus (Fates' Whim)", how: "Unlock after completing the main story. Available at Fates' Whim in Tartarus.", effect: "At Fates' Whim: gain a random Hades blessing; most boons gain +1–4 levels." },
+    uk: { name: "Коштовне Яблуко", from: "Аїд і Персефона", location: "Після фіналу — Тартар (Воля Мойр)", how: "Розблоковується після проходження основного сюжету. Доступно в Тартарі.", effect: "На Волі Мойр: отримуєте благодать Аїда; більшість бунів +1–4 рівні." }
+  },
+  {
+    id: "calling_card",
+    icon: "🃏",
+    en: { name: "Calling Card", from: "Zagreus", location: "Post-game (defeat Zagreus twice)", how: "Defeat Zagreus 2 times in post-game encounters to earn this keepsake.", effect: "At Fates' Whim: rarify Olympian blessings up to 8 times." },
+    uk: { name: "Візитна Картка", from: "Загрей", location: "Після фіналу (перемогти Загрея двічі)", how: "Переможіть Загрея 2 рази у post-game зустрічах, щоб отримати сувенір.", effect: "На Волі Мойр: підвищує рарітет олімпійських благодатей до 8 разів." }
+  },
+  {
+    id: "time_piece",
+    icon: "⏱️",
+    en: { name: "Time Piece", from: "Chronos", location: "Pre-Oceanus (first meeting spot)", how: "Meet Chronos at his first encounter location before the Oceanus region.", effect: "At Fates' Whim: purge rewards for Gold Crowns up to 5 times." },
+    uk: { name: "Годинниковий Механізм", from: "Хронос", location: "До Океану (перша точка зустрічі)", how: "Зустрічайте Хроноса в його першій локації до регіону Океану.", effect: "На Волі Мойр: скидає нагороди за Золоті Корони до 5 разів." }
+  },
+  {
+    id: "transcendent_embryo",
+    icon: "🥚",
+    en: { name: "Transcendent Embryo", from: "Primordial Chaos", location: "Underworld Boon encounter", how: "Receive Chaos's boon during a run in the Underworld to build relationship.", effect: "Gain a random Chaos blessing; it replaces itself every 8 encounters." },
+    uk: { name: "Трансцендентний Ембріон", from: "Первісний Хаос", location: "Підземний світ — Благодать", how: "Отримайте благодать Хаосу під час забігу в Підземному світі.", effect: "Отримуєте випадкову благодать Хаосу; змінюється кожні 8 зустрічей." }
+  }
+];
+
+let lang = 'uk';
+let filter = 'all';
+let collected = new Set(JSON.parse(localStorage.getItem('hades2_collected') || '[]'));
+
+const tooltip = document.getElementById('tooltip');
+let tooltipTarget = null;
+let tooltipTimeout = null;
+
+function t(key) {
+  const strings = {
+    uk: {
+      title: 'Hades 2 — Трекер Сувенірів',
+      subtitle: 'Натисніть на сувенір щоб відмітити як зібраний',
+      reset: 'Скинути все',
+      progress: (c, t) => `${c} / ${t} зібрано`,
+      how_label: '📍 Як отримати:',
+      collected_badge: '✓ Зібрано',
+      filter_all: 'Всі',
+      filter_pending: 'Не зібрані',
+      filter_collected: 'Зібрані',
+      from_label: 'Від:',
+    },
+    en: {
+      title: 'Hades 2 — Keepsakes Tracker',
+      subtitle: 'Click a keepsake to mark it as collected',
+      reset: 'Reset all',
+      progress: (c, t) => `${c} / ${t} collected`,
+      how_label: '📍 How to get:',
+      collected_badge: '✓ Collected',
+      filter_all: 'All',
+      filter_pending: 'Not collected',
+      filter_collected: 'Collected',
+      from_label: 'From:',
+    }
+  };
+  return strings[lang][key];
+}
+
+function saveCollected() {
+  localStorage.setItem('hades2_collected', JSON.stringify([...collected]));
+}
+
+function updateProgress() {
+  const total = KEEPSAKES.length;
+  const count = collected.size;
+  const pct = (count / total) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = t('progress')(count, total);
+}
+
+function applyFilter() {
+  document.querySelectorAll('.card').forEach(card => {
+    const id = card.dataset.id;
+    const isCollected = collected.has(id);
+    let show = true;
+    if (filter === 'collected') show = isCollected;
+    if (filter === 'pending') show = !isCollected;
+    card.classList.toggle('hidden', !show);
+  });
+}
+
+function renderGrid() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  KEEPSAKES.forEach(k => {
+    const d = k[lang];
+    const isCollected = collected.has(k.id);
+    const card = document.createElement('div');
+    card.className = 'card' + (isCollected ? ' collected' : '');
+    card.dataset.id = k.id;
+
+    card.innerHTML = `
+      <span class="check-mark">✓</span>
+      <div class="card-icon">${k.icon}</div>
+      <div class="card-name">${d.name}</div>
+      <div class="card-from">${d.from}</div>
+      <div class="stars">
+        <div class="star"></div><div class="star"></div><div class="star"></div>
+      </div>
+    `;
+
+    card.addEventListener('click', () => toggleCard(k.id));
+    card.addEventListener('mouseenter', (e) => showTooltip(e, k));
+    card.addEventListener('mousemove', (e) => moveTooltip(e));
+    card.addEventListener('mouseleave', () => hideTooltip());
+
+    grid.appendChild(card);
+  });
+  applyFilter();
+}
+
+function toggleCard(id) {
+  if (collected.has(id)) {
+    collected.delete(id);
+  } else {
+    collected.add(id);
+  }
+  saveCollected();
+  const card = document.querySelector(`.card[data-id="${id}"]`);
+  if (card) card.classList.toggle('collected', collected.has(id));
+  updateProgress();
+  applyFilter();
+}
+
+function showTooltip(e, k) {
+  const d = k[lang];
+  const isCollected = collected.has(k.id);
+
+  document.getElementById('tt-name').textContent = `${k.icon} ${d.name}`;
+  document.getElementById('tt-from').textContent = `${t('from_label')} ${d.from} — ${d.location}`;
+  document.getElementById('tt-badge').innerHTML = isCollected
+    ? `<span class="tooltip-collected-badge">${t('collected_badge')}</span>`
+    : '';
+  document.getElementById('tt-effect').textContent = d.effect;
+  document.getElementById('tt-how').innerHTML = `<strong>${t('how_label')}</strong> ${d.how}`;
+
+  moveTooltip(e);
+  tooltip.classList.add('visible');
+}
+
+function moveTooltip(e) {
+  const tw = 280, th = 200;
+  const vw = window.innerWidth, vh = window.innerHeight;
+  let x = e.clientX + 16;
+  let y = e.clientY + 16;
+  if (x + tw > vw - 8) x = e.clientX - tw - 16;
+  if (y + th > vh - 8) y = e.clientY - th - 16;
+  tooltip.style.left = x + 'px';
+  tooltip.style.top = y + 'px';
+}
+
+function hideTooltip() {
+  tooltip.classList.remove('visible');
+}
+
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${l}')"]`).classList.add('active');
+  document.getElementById('title').textContent = t('title');
+  document.getElementById('subtitle').textContent = t('subtitle');
+  document.getElementById('btnReset').textContent = t('reset');
+  document.getElementById('f-all').textContent = t('filter_all');
+  document.getElementById('f-pending').textContent = t('filter_pending');
+  document.getElementById('f-collected').textContent = t('filter_collected');
+  updateProgress();
+  renderGrid();
+}
+
+function setFilter(f) {
+  filter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('f-' + f).classList.add('active');
+  applyFilter();
+}
+
+function resetAll() {
+  if (!confirm(lang === 'uk' ? 'Скинути всі відмітки?' : 'Reset all marks?')) return;
+  collected.clear();
+  saveCollected();
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('collected'));
+  updateProgress();
+  applyFilter();
+}
+
+// Init
+renderGrid();
+updateProgress();
+</script>
+</body>
+</html>
