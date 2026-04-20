@@ -14,7 +14,6 @@
       --purple: #9b59b6;
       --purple-light: #c39bd3;
       --gold: #f1c40f;
-      --gold-dim: #8a7022;
       --green: #27ae60;
       --text: #e8e0f0;
       --text-dim: #8880a0;
@@ -36,11 +35,11 @@
 
     header {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     header h1 {
-      font-size: 2rem;
+      font-size: 1.8rem;
       color: var(--purple-light);
       letter-spacing: 0.08em;
       text-shadow: 0 0 20px rgba(155, 89, 182, 0.5);
@@ -49,15 +48,15 @@
     header p {
       color: var(--text-dim);
       margin-top: 6px;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
     }
 
     .controls {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 24px;
+      gap: 14px;
+      margin-bottom: 20px;
       flex-wrap: wrap;
     }
 
@@ -70,12 +69,12 @@
     }
 
     .lang-btn {
-      padding: 8px 18px;
+      padding: 7px 16px;
       border: none;
       background: transparent;
       color: var(--text-dim);
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       transition: all 0.2s;
     }
 
@@ -89,8 +88,8 @@
       border: 1px solid var(--card-border);
       border-radius: 20px;
       overflow: hidden;
-      width: 240px;
-      height: 28px;
+      width: 220px;
+      height: 26px;
       position: relative;
     }
 
@@ -105,7 +104,7 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: #fff;
       white-space: nowrap;
@@ -113,37 +112,34 @@
     }
 
     .btn-reset {
-      padding: 8px 16px;
+      padding: 7px 14px;
       border: 1px solid var(--card-border);
       border-radius: 8px;
       background: transparent;
       color: var(--text-dim);
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       transition: all 0.2s;
     }
 
-    .btn-reset:hover {
-      border-color: var(--purple);
-      color: var(--purple-light);
-    }
+    .btn-reset:hover { border-color: var(--purple); color: var(--purple-light); }
 
     .filter-tabs {
       display: flex;
       justify-content: center;
       gap: 8px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       flex-wrap: wrap;
     }
 
     .filter-btn {
-      padding: 6px 14px;
+      padding: 5px 14px;
       border: 1px solid var(--card-border);
       border-radius: 20px;
       background: transparent;
       color: var(--text-dim);
       cursor: pointer;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       transition: all 0.2s;
     }
 
@@ -153,19 +149,27 @@
       background: rgba(155, 89, 182, 0.12);
     }
 
+    /* 11 columns fixed grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 12px;
-      max-width: 1100px;
+      grid-template-columns: repeat(11, 1fr);
+      gap: 8px;
+      max-width: 1200px;
       margin: 0 auto;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(6, 1fr); }
+    }
+    @media (max-width: 500px) {
+      .grid { grid-template-columns: repeat(4, 1fr); }
     }
 
     .card {
       background: var(--card-bg);
       border: 2px solid var(--card-border);
-      border-radius: 10px;
-      padding: 12px 10px;
+      border-radius: 8px;
+      padding: 8px 6px;
       cursor: pointer;
       position: relative;
       transition: all 0.2s;
@@ -173,13 +177,15 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      aspect-ratio: 1 / 1.25;
     }
 
     .card:hover {
       border-color: var(--purple);
       transform: translateY(-2px);
-      box-shadow: 0 4px 16px rgba(155, 89, 182, 0.25);
+      box-shadow: 0 4px 16px rgba(155, 89, 182, 0.3);
+      z-index: 2;
     }
 
     .card.collected {
@@ -189,38 +195,43 @@
 
     .card.collected:hover {
       border-color: var(--green);
-      box-shadow: 0 4px 16px rgba(39, 174, 96, 0.2);
+      box-shadow: 0 4px 16px rgba(39, 174, 96, 0.25);
     }
 
     .card.hidden { display: none; }
 
-    .card-icon {
-      font-size: 2rem;
-      line-height: 1;
-      filter: drop-shadow(0 0 6px rgba(155, 89, 182, 0.4));
+    .card-img-wrap {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
     }
 
-    .card.collected .card-icon {
+    .card-img {
+      width: 70%;
+      max-width: 64px;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 5px rgba(155, 89, 182, 0.4));
+      transition: filter 0.2s;
+    }
+
+    .card.collected .card-img {
       filter: drop-shadow(0 0 6px rgba(39, 174, 96, 0.5));
     }
 
     .card-name {
-      font-size: 0.75rem;
+      font-size: 0.6rem;
       font-weight: 600;
       text-align: center;
       color: var(--purple-light);
-      line-height: 1.3;
+      line-height: 1.2;
+      word-break: break-word;
     }
 
-    .card.collected .card-name {
-      color: #7dcea0;
-    }
-
-    .card-from {
-      font-size: 0.68rem;
-      color: var(--text-dim);
-      text-align: center;
-    }
+    .card.collected .card-name { color: #7dcea0; }
 
     .stars {
       display: flex;
@@ -228,10 +239,10 @@
     }
 
     .star {
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       background: var(--star-inactive);
-      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+      clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
       transition: background 0.2s;
     }
 
@@ -239,9 +250,9 @@
 
     .check-mark {
       position: absolute;
-      top: 6px;
-      right: 8px;
-      font-size: 0.85rem;
+      top: 4px;
+      right: 6px;
+      font-size: 0.75rem;
       color: var(--green);
       opacity: 0;
       transition: opacity 0.2s;
@@ -249,42 +260,75 @@
 
     .card.collected .check-mark { opacity: 1; }
 
+    /* collected overlay */
+    .card.collected::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 6px;
+      background: rgba(39,174,96,0.08);
+      pointer-events: none;
+    }
+
     /* Tooltip */
     .tooltip {
       visibility: hidden;
       opacity: 0;
       position: fixed;
       z-index: 1000;
-      width: 280px;
+      width: 290px;
       background: var(--tooltip-bg);
       border: 1px solid var(--tooltip-border);
       border-radius: 10px;
       padding: 14px;
       pointer-events: none;
       transition: opacity 0.15s;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.8);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.85);
     }
 
-    .tooltip.visible {
-      visibility: visible;
-      opacity: 1;
-    }
+    .tooltip.visible { visibility: visible; opacity: 1; }
 
-    .tooltip-name {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--purple-light);
-      margin-bottom: 4px;
-    }
-
-    .tooltip-from {
-      font-size: 0.78rem;
-      color: var(--gold);
+    .tooltip-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       margin-bottom: 8px;
     }
 
+    .tooltip-img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .tooltip-title { flex: 1; }
+
+    .tooltip-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--purple-light);
+    }
+
+    .tooltip-from {
+      font-size: 0.75rem;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .tooltip-badge {
+      display: inline-block;
+      background: rgba(39,174,96,0.2);
+      border: 1px solid var(--green);
+      color: var(--green);
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 12px;
+      margin-bottom: 7px;
+    }
+
     .tooltip-effect {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text);
       margin-bottom: 8px;
       line-height: 1.5;
@@ -298,20 +342,7 @@
       line-height: 1.5;
     }
 
-    .tooltip-how strong {
-      color: var(--gold);
-    }
-
-    .tooltip-collected-badge {
-      display: inline-block;
-      background: rgba(39,174,96,0.2);
-      border: 1px solid var(--green);
-      color: var(--green);
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 12px;
-      margin-bottom: 8px;
-    }
+    .tooltip-how strong { color: var(--gold); }
   </style>
 </head>
 <body>
@@ -334,220 +365,194 @@
 </div>
 
 <div class="filter-tabs">
-  <button class="filter-btn active" onclick="setFilter('all')" id="f-all" data-uk="Всі" data-en="All">Всі</button>
-  <button class="filter-btn" onclick="setFilter('pending')" id="f-pending" data-uk="Не зібрані" data-en="Not collected">Не зібрані</button>
-  <button class="filter-btn" onclick="setFilter('collected')" id="f-collected" data-uk="Зібрані" data-en="Collected">Зібрані</button>
+  <button class="filter-btn active" onclick="setFilter('all')" id="f-all">Всі</button>
+  <button class="filter-btn" onclick="setFilter('pending')" id="f-pending">Не зібрані</button>
+  <button class="filter-btn" onclick="setFilter('collected')" id="f-collected">Зібрані</button>
 </div>
 
 <div class="grid" id="grid"></div>
 
 <div class="tooltip" id="tooltip">
-  <div class="tooltip-name" id="tt-name"></div>
-  <div class="tooltip-from" id="tt-from"></div>
+  <div class="tooltip-header">
+    <img class="tooltip-img" id="tt-img" src="" alt="" />
+    <div class="tooltip-title">
+      <div class="tooltip-name" id="tt-name"></div>
+      <div class="tooltip-from" id="tt-from"></div>
+    </div>
+  </div>
   <div id="tt-badge"></div>
   <div class="tooltip-effect" id="tt-effect"></div>
   <div class="tooltip-how" id="tt-how"></div>
 </div>
 
 <script>
+const IMG = 'https://cdn.mobalytics.gg/cdn-cgi/image/format=auto,width=128,height=128/assets/hades-2/images/keepsakes/';
+
 const KEEPSAKES = [
   {
-    id: "silver_wheel",
-    icon: "⚙️",
-    en: { name: "Silver Wheel", from: "Hecate", location: "Crossroads", how: "Talk to Hecate at the Crossroads and build your relationship with her.", effect: "Gain +50/75/100/150 Max Magick this night." },
-    uk: { name: "Срібне Колесо", from: "Геката", location: "Перехрестя", how: "Поговоріть з Гекатою на Перехресті та підвищуйте рівень стосунків з нею.", effect: "Отримати +50/75/100/150 до максимального Маджику цієї ночі." }
+    id: "silver_wheel", img: IMG+"silver-wheel.webp",
+    en: { name: "Silver Wheel", from: "Hecate", location: "Crossroads", how: "Talk to Hecate at the Crossroads and give her Nectar to build relationship.", effect: "Gain +50/75/100/150 Max Magick this night." },
+    uk: { name: "Срібне Колесо", from: "Геката", location: "Перехрестя", how: "Поговоріть з Гекатою на Перехресті та дайте їй Нектар.", effect: "Отримати +50/75/100/150 до макс. Маджику цієї ночі." }
   },
   {
-    id: "knuckle_bones",
-    icon: "🎲",
-    en: { name: "Knuckle Bones", from: "Odysseus", location: "Crossroads", how: "Talk to Odysseus at the Crossroads and build your relationship with him.", effect: "Reduces guardian health by 5–25% and decreases damage taken." },
-    uk: { name: "Кісточки", from: "Одіссей", location: "Перехрестя", how: "Поговоріть з Одіссеєм на Перехресті та підвищуйте рівень стосунків.", effect: "Зменшує здоров'я охоронця на 5–25% і знижує отримуваний урон." }
+    id: "knuckle_bones", img: IMG+"knuckle-bones.webp",
+    en: { name: "Knuckle Bones", from: "Odysseus", location: "Crossroads", how: "Give Nectar to Odysseus at the Crossroads.", effect: "Reduces guardian health by 5–25% and decreases damage taken." },
+    uk: { name: "Кісточки", from: "Одіссей", location: "Перехрестя", how: "Дайте Нектар Одіссею на Перехресті.", effect: "Зменшує здоров'я охоронця на 5–25% і знижує отримуваний урон." }
   },
   {
-    id: "luckier_tooth",
-    icon: "🦷",
-    en: { name: "Luckier Tooth", from: "Schelemeus", location: "Crossroads", how: "Talk to Schelemeus at the Crossroads and build your relationship.", effect: "Auto-restore up to 151 Life once per run after falling to 0." },
-    uk: { name: "Щасливий Зуб", from: "Шелемей", location: "Перехрестя", how: "Поговоріть з Шелемеєм на Перехресті та підвищуйте рівень стосунків.", effect: "Автоматично відновлює до 151 одиниці здоров'я один раз за забіг при смерті." }
+    id: "luckier_tooth", img: IMG+"luckier-tooth.webp",
+    en: { name: "Luckier Tooth", from: "Schelemeus", location: "Crossroads", how: "Give Nectar to Schelemeus at the Crossroads.", effect: "Auto-restore up to 151 Life once per run after falling to 0." },
+    uk: { name: "Щасливий Зуб", from: "Шелемей", location: "Перехрестя", how: "Дайте Нектар Шелемею на Перехресті.", effect: "Автоматично відновлює до 151 HP один раз за забіг при смерті." }
   },
   {
-    id: "ghost_onion",
-    icon: "🧅",
-    en: { name: "Ghost Onion", from: "Dora", location: "Crossroads", how: "Talk to Dora (the ghost) at the Crossroads and befriend her.", effect: "Fully restore Life upon exiting locations (150 max healing total)." },
-    uk: { name: "Примарна Цибулина", from: "Дора", location: "Перехрестя", how: "Поговоріть з Дорою (привидом) на Перехресті та подружіться з нею.", effect: "Повністю відновлює здоров'я при виході з локацій (до 150 загального зцілення)." }
+    id: "ghost_onion", img: IMG+"ghost-onion.webp",
+    en: { name: "Ghost Onion", from: "Dora", location: "Crossroads", how: "Give Nectar to Dora (the ghost) at the Crossroads.", effect: "Fully restore Life upon exiting locations (150 max healing total)." },
+    uk: { name: "Примарна Цибулина", from: "Дора", location: "Перехрестя", how: "Дайте Нектар Дорі (привиду) на Перехресті.", effect: "Повністю відновлює HP при виході з локацій (до 150 загального)." }
   },
   {
-    id: "evil_eye",
-    icon: "👁️",
-    en: { name: "Evil Eye", from: "Nemesis", location: "Crossroads", how: "Talk to Nemesis at the Crossroads and raise your relationship level.", effect: "Deal 20–40% more damage to the last foe that defeated you." },
-    uk: { name: "Зле Око", from: "Немесіда", location: "Перехрестя", how: "Поговоріть з Немесідою на Перехресті та підвищуйте рівень стосунків.", effect: "Наносить на 20–40% більше шкоди останньому ворогу, який вас переміг." }
+    id: "evil_eye", img: IMG+"evil-eye.webp",
+    en: { name: "Evil Eye", from: "Nemesis", location: "Crossroads", how: "Give Nectar to Nemesis at the Crossroads.", effect: "Deal 20–40% more damage to the last foe that defeated you." },
+    uk: { name: "Зле Око", from: "Немесіда", location: "Перехрестя", how: "Дайте Нектар Немесіді на Перехресті.", effect: "Наносить на 20–40% більше шкоди ворогу, що вас переміг." }
   },
   {
-    id: "gold_purse",
-    icon: "💰",
-    en: { name: "Gold Purse", from: "Charon", location: "Charon's Shop", how: "Purchase from Charon's Shop or build relationship by spending Gold.", effect: "Gain +100/125/150/200 Gold Crowns this night." },
-    uk: { name: "Золотий Гаманець", from: "Харон", location: "Крамниця Харона", how: "Купіть у крамниці Харона або підвищуйте стосунки, витрачаючи золото.", effect: "Отримати +100/125/150/200 Золотих Корон цієї ночі." }
+    id: "gold_purse", img: IMG+"gold-purse.webp",
+    en: { name: "Gold Purse", from: "Charon", location: "Charon's Shop", how: "Give Nectar to Charon in his shop or spend Gold regularly.", effect: "Gain +100/125/150/200 Gold Crowns this night." },
+    uk: { name: "Золотий Гаманець", from: "Харон", location: "Крамниця Харона", how: "Дайте Нектар Харону в його крамниці або регулярно витрачайте золото.", effect: "Отримати +100/125/150/200 Золотих Корон цієї ночі." }
   },
   {
-    id: "engraved_pin",
-    icon: "📌",
-    en: { name: "Engraved Pin", from: "Moros", location: "Crossroads (post-incantation)", how: "Unlock Moros via the Altar of Ashes incantation, then talk to him at the Crossroads.", effect: "Become Doomed on first 0 HP; clear Doom for up to 90 healing." },
-    uk: { name: "Гравірована Шпилька", from: "Морос", location: "Перехрестя (після заклинання)", how: "Розблокуйте Мороса через заклинання на Вівтарі Попелу, потім поговоріть з ним.", effect: "При першому падінні до 0 HP отримуєте Прокляття; знімаючи його — до 90 HP зцілення." }
+    id: "engraved_pin", img: IMG+"engraved-pin.webp",
+    en: { name: "Engraved Pin", from: "Moros", location: "Crossroads (post-incantation)", how: "Unlock Moros via the Altar of Ashes incantation, then give him Nectar.", effect: "Become Doomed on first 0 HP; clear Doom for up to 90 healing." },
+    uk: { name: "Гравірована Шпилька", from: "Морос", location: "Перехрестя (після заклинання)", how: "Розблокуйте Мороса через Вівтар Попелу, потім дайте йому Нектар.", effect: "При першому 0 HP стаєте Прокляті; знімаючи прокляття — до 90 HP." }
   },
   {
-    id: "discordant_bell",
-    icon: "🔔",
-    en: { name: "Discordant Bell", from: "Eris", location: "Crossroads", how: "Talk to Eris at the Crossroads and raise your relationship level.", effect: "Gain a damage bonus but take equivalent increased damage in return." },
-    uk: { name: "Дзвін Розбрату", from: "Еріда", location: "Перехрестя", how: "Поговоріть з Єридою на Перехресті та підвищуйте рівень стосунків.", effect: "Отримуєте бонус до шкоди, але й самі отримуєте більше шкоди." }
+    id: "discordant_bell", img: IMG+"discordant-bell.webp",
+    en: { name: "Discordant Bell", from: "Eris", location: "Crossroads", how: "Give Nectar to Eris at the Crossroads.", effect: "Gain a damage bonus but take equivalent increased damage in return." },
+    uk: { name: "Дзвін Розбрату", from: "Еріда", location: "Перехрестя", how: "Дайте Нектар Єриді на Перехресті.", effect: "Бонус до шкоди, але й самі отримуєте більше шкоди." }
   },
   {
-    id: "metallic_droplet",
-    icon: "💧",
-    en: { name: "Metallic Droplet", from: "Hermes", location: "Boon encounter (Erebus)", how: "Receive Hermes as a boon during a run. He offers this keepsake to raise relationship.", effect: "You move, strike, and channel 20% faster for 400 seconds." },
-    uk: { name: "Металева Крапля", from: "Гермес", location: "Благодать (Ереб)", how: "Отримайте благодать Гермеса під час забігу. Він запропонує цей сувенір.", effect: "Ви рухаєтеся, атакуєте та концентруєтеся на 20% швидше протягом 400 секунд." }
+    id: "metallic_droplet", img: IMG+"metallic-droplet.webp",
+    en: { name: "Metallic Droplet", from: "Hermes", location: "Boon encounter (Erebus)", how: "Receive Hermes's boon during a run to meet and give him Nectar.", effect: "You move, strike, and channel 20% faster for 400 seconds." },
+    uk: { name: "Металева Крапля", from: "Гермес", location: "Благодать (Ереб)", how: "Отримайте благодать Гермеса під час забігу та дайте йому Нектар.", effect: "Ви рухаєтеся, атакуєте та концентруєтеся на 20% швидше протягом 400 с." }
   },
   {
-    id: "white_antler",
-    icon: "🦌",
-    en: { name: "White Antler", from: "Artemis", location: "Erebus Random Encounter", how: "Encounter Artemis randomly in Erebus during runs to build relationship.", effect: "Gain 20–50% crit damage but your max Life is limited to 30." },
-    uk: { name: "Біле Роги", from: "Артеміда", location: "Випадкова зустріч в Еребі", how: "Зустрічайте Артеміду випадково в Еребі під час забігів для підвищення стосунків.", effect: "Крит-шкода +20–50%, але максимальне здоров'я обмежене 30 одиницями." }
+    id: "white_antler", img: IMG+"white-antler.webp",
+    en: { name: "White Antler", from: "Artemis", location: "Erebus — Random Encounter", how: "Encounter Artemis randomly in Erebus and give her Nectar.", effect: "Gain 20–50% crit damage but your max Life is limited to 30." },
+    uk: { name: "Біле Роги", from: "Артеміда", location: "Ереб — Випадкова зустріч", how: "Зустрічайте Артеміду випадково в Еребі та давайте їй Нектар.", effect: "Крит-шкода +20–50%, але макс. здоров'я обмежене 30 одиницями." }
   },
   {
-    id: "moon_beam",
-    icon: "🌙",
-    en: { name: "Moon Beam", from: "Selene", location: "Boon encounter", how: "Receive Selene's boon during a run to meet her and build relationship.", effect: "Path of Stars grants 3–7 extra boon upgrades." },
-    uk: { name: "Місячний Промінь", from: "Селена", location: "Благодать", how: "Отримайте благодать Селени під час забігу, щоб зустрітися з нею.", effect: "Шлях Зірок надає на 3–7 додаткових покращень благодатей." }
+    id: "moon_beam", img: IMG+"moon-beam.webp",
+    en: { name: "Moon Beam", from: "Selene", location: "Boon encounter", how: "Receive Selene's boon during a run and give her Nectar.", effect: "Path of Stars grants 3–7 extra boon upgrades." },
+    uk: { name: "Місячний Промінь", from: "Селена", location: "Благодать", how: "Отримайте благодать Селени під час забігу та дайте їй Нектар.", effect: "Шлях Зірок надає на 3–7 додаткових покращень благодатей." }
   },
   {
-    id: "cloud_bangle",
-    icon: "⛅",
-    en: { name: "Cloud Bangle", from: "Zeus", location: "Boon encounter", how: "Receive Zeus's boon during a run to build relationship with him.", effect: "Rarify common/rare/epic Zeus blessings once this run." },
-    uk: { name: "Хмарний Браслет", from: "Зевс", location: "Благодать", how: "Отримайте благодать Зевса під час забігу для підвищення стосунків.", effect: "Підвищує рарітет благодатей Зевса один раз за забіг." }
+    id: "cloud_bangle", img: IMG+"cloud-bangle.webp",
+    en: { name: "Cloud Bangle", from: "Zeus", location: "Boon encounter", how: "Receive Zeus's boon during a run and give him Nectar.", effect: "Rarify common/rare/epic Zeus blessings once this run." },
+    uk: { name: "Хмарний Браслет", from: "Зевс", location: "Благодать", how: "Отримайте благодать Зевса під час забігу та дайте йому Нектар.", effect: "Підвищує рарітет благодатей Зевса один раз за забіг." }
   },
   {
-    id: "iridescent_fan",
-    icon: "🪭",
-    en: { name: "Iridescent Fan", from: "Hera", location: "Boon encounter (Surface)", how: "Receive Hera's boon during surface runs to build relationship.", effect: "Rarify Hera's blessings once this run." },
-    uk: { name: "Переливчастий Віяло", from: "Гера", location: "Благодать (Поверхня)", how: "Отримайте благодать Гери під час забігів на Поверхні.", effect: "Підвищує рарітет благодатей Гери один раз за забіг." }
+    id: "iridescent_fan", img: IMG+"iridescent-fan.webp",
+    en: { name: "Iridescent Fan", from: "Hera", location: "Boon encounter (Surface)", how: "Receive Hera's boon during surface runs and give her Nectar.", effect: "Rarify Hera's blessings once this run." },
+    uk: { name: "Переливчастий Віяло", from: "Гера", location: "Благодать (Поверхня)", how: "Отримайте благодать Гери під час забігів на Поверхні та дайте їй Нектар.", effect: "Підвищує рарітет благодатей Гери один раз за забіг." }
   },
   {
-    id: "vivid_sea",
-    icon: "🌊",
-    en: { name: "Vivid Sea", from: "Poseidon", location: "Boon encounter (Surface)", how: "Receive Poseidon's boon during surface runs to build relationship.", effect: "Rarify Poseidon's blessings once this run." },
-    uk: { name: "Яскраве Море", from: "Посейдон", location: "Благодать (Поверхня)", how: "Отримайте благодать Посейдона під час забігів на Поверхні.", effect: "Підвищує рарітет благодатей Посейдона один раз за забіг." }
+    id: "vivid_sea", img: IMG+"vivid-sea.webp",
+    en: { name: "Vivid Sea", from: "Poseidon", location: "Boon encounter (Surface)", how: "Receive Poseidon's boon during surface runs and give him Nectar.", effect: "Rarify Poseidon's blessings once this run." },
+    uk: { name: "Яскраве Море", from: "Посейдон", location: "Благодать (Поверхня)", how: "Отримайте благодать Посейдона під час забігів на Поверхні та дайте йому Нектар.", effect: "Підвищує рарітет благодатей Посейдона один раз за забіг." }
   },
   {
-    id: "barley_sheaf",
-    icon: "🌾",
-    en: { name: "Barley Sheaf", from: "Demeter", location: "Boon encounter (Surface)", how: "Receive Demeter's boon during surface runs to build relationship.", effect: "Rarify Demeter's blessings once this run." },
-    uk: { name: "Снопик Ячменю", from: "Деметра", location: "Благодать (Поверхня)", how: "Отримайте благодать Деметри під час забігів на Поверхні.", effect: "Підвищує рарітет благодатей Деметри один раз за забіг." }
+    id: "barley_sheaf", img: IMG+"barely-sheaf.webp",
+    en: { name: "Barley Sheaf", from: "Demeter", location: "Boon encounter (Surface)", how: "Receive Demeter's boon during surface runs and give her Nectar.", effect: "Rarify Demeter's blessings once this run." },
+    uk: { name: "Снопик Ячменю", from: "Деметра", location: "Благодать (Поверхня)", how: "Отримайте благодать Деметри під час забігів на Поверхні та дайте їй Нектар.", effect: "Підвищує рарітет благодатей Деметри один раз за забіг." }
   },
   {
-    id: "harmonic_photon",
-    icon: "☀️",
-    en: { name: "Harmonic Photon", from: "Apollo", location: "Boon encounter (Surface)", how: "Receive Apollo's boon during surface runs to build relationship.", effect: "Rarify Apollo's blessings once this run." },
-    uk: { name: "Гармонійний Фотон", from: "Аполлон", location: "Благодать (Поверхня)", how: "Отримайте благодать Аполлона під час забігів на Поверхні.", effect: "Підвищує рарітет благодатей Аполлона один раз за забіг." }
+    id: "harmonic_photon", img: IMG+"harmonic-photon.webp",
+    en: { name: "Harmonic Photon", from: "Apollo", location: "Boon encounter (Surface)", how: "Receive Apollo's boon during surface runs and give him Nectar.", effect: "Rarify Apollo's blessings once this run." },
+    uk: { name: "Гармонійний Фотон", from: "Аполлон", location: "Благодать (Поверхня)", how: "Отримайте благодать Аполлона під час забігів на Поверхні та дайте йому Нектар.", effect: "Підвищує рарітет благодатей Аполлона один раз за забіг." }
   },
   {
-    id: "beautiful_mirror",
-    icon: "🪞",
-    en: { name: "Beautiful Mirror", from: "Aphrodite", location: "Boon encounter (Surface)", how: "Receive Aphrodite's boon during surface runs to build relationship.", effect: "Rarify Aphrodite's blessings once this run." },
-    uk: { name: "Чарівне Дзеркало", from: "Афродіта", location: "Благодать (Поверхня)", how: "Отримайте благодать Афродіти під час забігів на Поверхні.", effect: "Підвищує рарітет благодатей Афродіти один раз за забіг." }
+    id: "beautiful_mirror", img: IMG+"beautiful-mirror.webp",
+    en: { name: "Beautiful Mirror", from: "Aphrodite", location: "Boon encounter (Surface)", how: "Receive Aphrodite's boon during surface runs and give her Nectar.", effect: "Rarify Aphrodite's blessings once this run." },
+    uk: { name: "Чарівне Дзеркало", from: "Афродіта", location: "Благодать (Поверхня)", how: "Отримайте благодать Афродіти під час забігів на Поверхні та дайте їй Нектар.", effect: "Підвищує рарітет благодатей Афродіти один раз за забіг." }
   },
   {
-    id: "adamant_shard",
-    icon: "🔧",
-    en: { name: "Adamant Shard", from: "Hephaestus", location: "Boon encounter (Surface)", how: "Receive Hephaestus's boon during surface runs to build relationship.", effect: "Rarify Hephaestus's blessings once this run." },
-    uk: { name: "Адамантовий Уламок", from: "Гефест", location: "Благодать (Поверхня)", how: "Отримайте благодать Гефеста під час забігів на Поверхні.", effect: "Підвищує рарітет благодатей Гефеста один раз за забіг." }
+    id: "adamant_shard", img: IMG+"adamant-shard.webp",
+    en: { name: "Adamant Shard", from: "Hephaestus", location: "Boon encounter (Surface)", how: "Receive Hephaestus's boon during surface runs and give him Nectar.", effect: "Rarify Hephaestus's blessings once this run." },
+    uk: { name: "Адамантовий Уламок", from: "Гефест", location: "Благодать (Поверхня)", how: "Отримайте благодать Гефеста під час забігів на Поверхні та дайте йому Нектар.", effect: "Підвищує рарітет благодатей Гефеста один раз за забіг." }
   },
   {
-    id: "everlasting_ember",
-    icon: "🔥",
-    en: { name: "Everlasting Ember", from: "Hestia", location: "Boon encounter (Surface)", how: "Receive Hestia's boon during surface runs to build relationship.", effect: "Rarify Hestia's blessings once this run." },
-    uk: { name: "Вічний Жар", from: "Гестія", location: "Благодать (Поверхня)", how: "Отримайте благодать Гестії під час забігів на Поверхні.", effect: "Підвищує рарітет благодатей Гестії один раз за забіг." }
+    id: "everlasting_ember", img: IMG+"everlasting-ember.webp",
+    en: { name: "Everlasting Ember", from: "Hestia", location: "Boon encounter (Surface)", how: "Receive Hestia's boon during surface runs and give her Nectar.", effect: "Rarify Hestia's blessings once this run." },
+    uk: { name: "Вічний Жар", from: "Гестія", location: "Благодать (Поверхня)", how: "Отримайте благодать Гестії під час забігів на Поверхні та дайте їй Нектар.", effect: "Підвищує рарітет благодатей Гестії один раз за забіг." }
   },
   {
-    id: "sword_hilt",
-    icon: "⚔️",
-    en: { name: "Sword Hilt", from: "Ares", location: "Boon encounter (Surface)", how: "Receive Ares's boon during surface runs to build relationship.", effect: "Rarify Ares's blessings once this run." },
-    uk: { name: "Руків'я Меча", from: "Арес", location: "Благодать (Поверхня)", how: "Отримайте благодать Ареса під час забігів на Поверхні.", effect: "Підвищує рарітет благодатей Ареса один раз за забіг." }
+    id: "sword_hilt", img: IMG+"sword-hilt.webp",
+    en: { name: "Sword Hilt", from: "Ares", location: "Boon encounter (Surface)", how: "Receive Ares's boon during surface runs and give him Nectar.", effect: "Rarify Ares's blessings once this run." },
+    uk: { name: "Руків'я Меча", from: "Арес", location: "Благодать (Поверхня)", how: "Отримайте благодать Ареса під час забігів на Поверхні та дайте йому Нектар.", effect: "Підвищує рарітет благодатей Ареса один раз за забіг." }
   },
   {
-    id: "gorgon_amulet",
-    icon: "🐍",
-    en: { name: "Gorgon Amulet", from: "Athena", location: "Boon encounter (Surface)", how: "Receive Athena's boon during surface runs to build relationship.", effect: "Athena appears once with at least a common boon when you have no defense boon." },
-    uk: { name: "Амулет Горгони", from: "Афіна", location: "Благодать (Поверхня)", how: "Отримайте благодать Афіни під час забігів на Поверхні.", effect: "Афіна з'явиться раз з благодаттю захисту, якщо у вас її немає." }
+    id: "gorgon_amulet", img: IMG+"gorgon-amulet.webp",
+    en: { name: "Gorgon Amulet", from: "Athena", location: "Boon encounter (Surface)", how: "Receive Athena's boon during surface runs and give her Nectar.", effect: "Athena appears once with at least a common boon when you have no defense boon." },
+    uk: { name: "Амулет Горгони", from: "Афіна", location: "Благодать (Поверхня)", how: "Отримайте благодать Афіни під час забігів на Поверхні та дайте їй Нектар.", effect: "Афіна з'явиться раз з захисною благодаттю, якщо у вас її немає." }
   },
   {
-    id: "fig_leaf",
-    icon: "🍃",
-    en: { name: "Fig Leaf", from: "Dionysus", location: "Boon encounter (Surface)", how: "Receive Dionysus's boon during surface runs to build relationship.", effect: "A single encounter in 1/2/3/4 region(s) may be blissfully free of enemies." },
-    uk: { name: "Листок Інжиру", from: "Діоніс", location: "Благодать (Поверхня)", how: "Отримайте благодать Діоніса під час забігів на Поверхні.", effect: "Одна кімната в 1/2/3/4 регіонах може бути вільна від ворогів." }
+    id: "fig_leaf", img: IMG+"fig-leaf.webp",
+    en: { name: "Fig Leaf", from: "Dionysus", location: "Boon encounter (Surface)", how: "Receive Dionysus's boon during surface runs and give him Nectar.", effect: "A single encounter in 1/2/3/4 region(s) may be free of enemies." },
+    uk: { name: "Листок Інжиру", from: "Діоніс", location: "Благодать (Поверхня)", how: "Отримайте благодать Діоніса під час забігів на Поверхні та дайте йому Нектар.", effect: "Одна кімната в 1/2/3/4 регіонах може бути вільна від ворогів." }
   },
   {
-    id: "silken_sash",
-    icon: "🎀",
-    en: { name: "Silken Sash", from: "Arachne", location: "Erebus — Companion Room", how: "Find Arachne's companion room in Erebus and build relationship over multiple runs.", effect: "Gain 30 Armor; gain 2–6 additional Armor after each location." },
-    uk: { name: "Шовковий Пояс", from: "Арахна", location: "Ереб — Кімната супутника", how: "Знайдіть кімнату супутника Арахни в Еребі та підвищуйте стосунки.", effect: "Отримати 30 Броні; після кожної локації +2–6 Броні." }
+    id: "silken_sash", img: IMG+"silken-sash.webp",
+    en: { name: "Silken Sash", from: "Arachne", location: "Erebus — Companion Room", how: "Find Arachne's companion room in Erebus and give her Nectar over multiple runs.", effect: "Gain 30 Armor; gain 2–6 additional Armor after each location." },
+    uk: { name: "Шовковий Пояс", from: "Арахна", location: "Ереб — Кімната супутника", how: "Знайдіть кімнату супутника Арахни в Еребі та давайте їй Нектар.", effect: "Отримати 30 Броні; після кожної локації +2–6 Броні." }
   },
   {
-    id: "aromatic_phial",
-    icon: "🧪",
-    en: { name: "Aromatic Phial", from: "Narcissus", location: "Oceanus — Companion Room", how: "Find Narcissus's companion room in Oceanus and build relationship.", effect: "Fountains restore 15% more Life; turn one boon to rare or epic rarity." },
-    uk: { name: "Ароматична Фіала", from: "Нарцис", location: "Океан — Кімната супутника", how: "Знайдіть кімнату Нарциса в Океані та підвищуйте стосунки.", effect: "Фонтани відновлюють на 15% більше; один бун стає рідкісним або епічним." }
+    id: "aromatic_phial", img: IMG+"aromatic-phial.webp",
+    en: { name: "Aromatic Phial", from: "Narcissus", location: "Oceanus — Companion Room", how: "Find Narcissus's companion room in Oceanus and give him Nectar.", effect: "Fountains restore 15% more Life; turn one boon to rare or epic." },
+    uk: { name: "Ароматична Фіала", from: "Нарцис", location: "Океан — Кімната супутника", how: "Знайдіть кімнату Нарциса в Океані та давайте йому Нектар.", effect: "Фонтани відновлюють на 15% більше; один бун стає рідкісним або епічним." }
   },
   {
-    id: "concave_stone",
-    icon: "🪨",
-    en: { name: "Concave Stone", from: "Echo", location: "Fields of Mourning — Companion Room", how: "Find Echo's companion room in the Fields of Mourning and build relationship.", effect: "25–100% chance to gain a second random boon after selecting one." },
-    uk: { name: "Ввігнутий Камінь", from: "Ехо", location: "Поля Скорботи — Кімната супутника", how: "Знайдіть кімнату Ехо на Полях Скорботи та підвищуйте стосунки.", effect: "25–100% шанс отримати другий випадковий бун після вибору першого." }
+    id: "concave_stone", img: IMG+"concave-stone.webp",
+    en: { name: "Concave Stone", from: "Echo", location: "Fields of Mourning — Companion Room", how: "Find Echo's companion room in the Fields of Mourning and give her Nectar.", effect: "25–100% chance to gain a second random boon after selecting one." },
+    uk: { name: "Ввігнутий Камінь", from: "Ехо", location: "Поля Скорботи — Кімната супутника", how: "Знайдіть кімнату Ехо на Полях Скорботи та давайте їй Нектар.", effect: "25–100% шанс отримати другий випадковий бун після вибору першого." }
   },
   {
-    id: "lion_fang",
-    icon: "🦁",
-    en: { name: "Lion Fang", from: "Heracles", location: "City of Ephyra — Random Encounter", how: "Encounter Heracles randomly in the City of Ephyra and build relationship.", effect: "Deal 30–70% more damage; lose 5% bonus per encounter." },
-    uk: { name: "Ікло Лева", from: "Геракл", location: "Місто Єфіра — Випадкова зустріч", how: "Зустрічайте Геракла випадково в Місті Єфіра та підвищуйте стосунки.", effect: "Завдає на 30–70% більше шкоди; -5% бонус за кожну сутичку." }
+    id: "lion_fang", img: IMG+"lion-fang.webp",
+    en: { name: "Lion Fang", from: "Heracles", location: "City of Ephyra — Random Encounter", how: "Encounter Heracles randomly in the City of Ephyra and give him Nectar.", effect: "Deal 30–70% more damage; lose 5% bonus per encounter." },
+    uk: { name: "Ікло Лева", from: "Геракл", location: "Місто Єфіра — Випадкова зустріч", how: "Зустрічайте Геракла випадково в Місті Єфіра та давайте йому Нектар.", effect: "Завдає на 30–70% більше шкоди; -5% бонус за кожну сутичку." }
   },
   {
-    id: "blackened_fleece",
-    icon: "🐑",
-    en: { name: "Blackened Fleece", from: "Medea", location: "City of Ephyra — Companion Room", how: "Find Medea's companion room in the City of Ephyra and build relationship.", effect: "After taking 250 damage, Omega moves deal 20–60% more damage." },
-    uk: { name: "Почорніле Руно", from: "Медея", location: "Місто Єфіра — Кімната супутника", how: "Знайдіть кімнату Медеї в Місті Єфіра та підвищуйте стосунки.", effect: "Після отримання 250 шкоди, Омега-удари завдають на 20–60% більше." }
+    id: "blackened_fleece", img: IMG+"blackened-fleece.webp",
+    en: { name: "Blackened Fleece", from: "Medea", location: "City of Ephyra — Companion Room", how: "Find Medea's companion room in the City of Ephyra and give her Nectar.", effect: "After taking 250 damage, Omega moves deal 20–60% more damage." },
+    uk: { name: "Почорніле Руно", from: "Медея", location: "Місто Єфіра — Кімната супутника", how: "Знайдіть кімнату Медеї в Місті Єфіра та давайте їй Нектар.", effect: "Після отримання 250 шкоди, Омега-удари завдають на 20–60% більше." }
   },
   {
-    id: "crystalline_figure",
-    icon: "💎",
-    en: { name: "Crystalline Figure", from: "Circe", location: "Rifts of Thessaly — Companion Room", how: "Find Circe's companion room in the Rifts of Thessaly and build relationship.", effect: "After the next guardian, activate 2 random Arcana cards." },
-    uk: { name: "Кристалева Фігурка", from: "Цирцея", location: "Розломи Фессалії — Кімната супутника", how: "Знайдіть кімнату Цирцеї в Розломах Фессалії та підвищуйте стосунки.", effect: "Після наступного охоронця активуються 2 випадкові карти Аркани." }
+    id: "crystalline_figure", img: IMG+"crystal-figurine.webp",
+    en: { name: "Crystalline Figure", from: "Circe", location: "Rifts of Thessaly — Companion Room", how: "Find Circe's companion room in the Rifts of Thessaly and give her Nectar.", effect: "After the next guardian, activate 2 random Arcana cards." },
+    uk: { name: "Кристалева Фігурка", from: "Цирцея", location: "Розломи Фессалії — Кімната супутника", how: "Знайдіть кімнату Цирцеї в Розломах Фессалії та давайте їй Нектар.", effect: "Після наступного охоронця активуються 2 випадкові карти Аркани." }
   },
   {
-    id: "experimental_hammer",
-    icon: "🔨",
-    en: { name: "Experimental Hammer", from: "Icarus", location: "Rifts of Thessaly / Crossroads", how: "Encounter Icarus in the Rifts of Thessaly or at the Crossroads and build relationship.", effect: "Gain a random Daedalus Hammer upgrade lasting 10–30 encounters." },
-    uk: { name: "Експериментальний Молот", from: "Ікар", location: "Розломи Фессалії / Перехрестя", how: "Зустріньте Ікара в Розломах Фессалії або на Перехресті та підвищуйте стосунки.", effect: "Отримуєте випадкове покращення Молота Дедала на 10–30 сутичок." }
+    id: "experimental_hammer", img: IMG+"experimental-hammer.webp",
+    en: { name: "Experimental Hammer", from: "Icarus", location: "Rifts of Thessaly / Crossroads", how: "Encounter Icarus in the Rifts of Thessaly or at the Crossroads and give him Nectar.", effect: "Gain a random Daedalus Hammer upgrade lasting 10–30 encounters." },
+    uk: { name: "Експериментальний Молот", from: "Ікар", location: "Розломи Фессалії / Перехрестя", how: "Зустріньте Ікара в Розломах Фессалії або на Перехресті та дайте йому Нектар.", effect: "Отримуєте випадкове покращення Молота Дедала на 10–30 сутичок." }
   },
   {
-    id: "jeweled_pom",
-    icon: "🍎",
+    id: "jeweled_pom", img: IMG+"jeweled-pom-new.webp",
     en: { name: "Jeweled Pom", from: "Hades & Persephone", location: "Post-game — Tartarus (Fates' Whim)", how: "Unlock after completing the main story. Available at Fates' Whim in Tartarus.", effect: "At Fates' Whim: gain a random Hades blessing; most boons gain +1–4 levels." },
-    uk: { name: "Коштовне Яблуко", from: "Аїд і Персефона", location: "Після фіналу — Тартар (Воля Мойр)", how: "Розблоковується після проходження основного сюжету. Доступно в Тартарі.", effect: "На Волі Мойр: отримуєте благодать Аїда; більшість бунів +1–4 рівні." }
+    uk: { name: "Коштовне Яблуко", from: "Аїд і Персефона", location: "Після фіналу — Тартар (Воля Мойр)", how: "Розблоковується після основного сюжету. Доступно на Волі Мойр у Тартарі.", effect: "На Волі Мойр: отримуєте благодать Аїда; більшість бунів +1–4 рівні." }
   },
   {
-    id: "calling_card",
-    icon: "🃏",
-    en: { name: "Calling Card", from: "Zagreus", location: "Post-game (defeat Zagreus twice)", how: "Defeat Zagreus 2 times in post-game encounters to earn this keepsake.", effect: "At Fates' Whim: rarify Olympian blessings up to 8 times." },
-    uk: { name: "Візитна Картка", from: "Загрей", location: "Після фіналу (перемогти Загрея двічі)", how: "Переможіть Загрея 2 рази у post-game зустрічах, щоб отримати сувенір.", effect: "На Волі Мойр: підвищує рарітет олімпійських благодатей до 8 разів." }
+    id: "calling_card", img: IMG+"calling-card-new.webp",
+    en: { name: "Calling Card", from: "Zagreus", location: "Post-game (defeat Zagreus twice)", how: "Defeat Zagreus 2 times in post-game encounters.", effect: "At Fates' Whim: rarify Olympian blessings up to 8 times." },
+    uk: { name: "Візитна Картка", from: "Загрей", location: "Після фіналу (перемогти Загрея двічі)", how: "Переможіть Загрея 2 рази у post-game зустрічах.", effect: "На Волі Мойр: підвищує рарітет олімпійських благодатей до 8 разів." }
   },
   {
-    id: "time_piece",
-    icon: "⏱️",
-    en: { name: "Time Piece", from: "Chronos", location: "Pre-Oceanus (first meeting spot)", how: "Meet Chronos at his first encounter location before the Oceanus region.", effect: "At Fates' Whim: purge rewards for Gold Crowns up to 5 times." },
-    uk: { name: "Годинниковий Механізм", from: "Хронос", location: "До Океану (перша точка зустрічі)", how: "Зустрічайте Хроноса в його першій локації до регіону Океану.", effect: "На Волі Мойр: скидає нагороди за Золоті Корони до 5 разів." }
+    id: "time_piece", img: IMG+"time-piece-new.webp",
+    en: { name: "Time Piece", from: "Chronos", location: "Pre-Oceanus (first meeting spot)", how: "Meet Chronos at his first encounter before the Oceanus region and give him Nectar.", effect: "At Fates' Whim: purge rewards for Gold Crowns up to 5 times." },
+    uk: { name: "Годинниковий Механізм", from: "Хронос", location: "До Океану (перша точка зустрічі)", how: "Зустрічайте Хроноса в першій локації до регіону Океану та дайте йому Нектар.", effect: "На Волі Мойр: скидає нагороди за Золоті Корони до 5 разів." }
   },
   {
-    id: "transcendent_embryo",
-    icon: "🥚",
-    en: { name: "Transcendent Embryo", from: "Primordial Chaos", location: "Underworld Boon encounter", how: "Receive Chaos's boon during a run in the Underworld to build relationship.", effect: "Gain a random Chaos blessing; it replaces itself every 8 encounters." },
-    uk: { name: "Трансцендентний Ембріон", from: "Первісний Хаос", location: "Підземний світ — Благодать", how: "Отримайте благодать Хаосу під час забігу в Підземному світі.", effect: "Отримуєте випадкову благодать Хаосу; змінюється кожні 8 зустрічей." }
+    id: "transcendent_embryo", img: IMG+"transcendent-embryo.webp",
+    en: { name: "Transcendent Embryo", from: "Primordial Chaos", location: "Underworld — Boon encounter", how: "Receive Chaos's boon during a run in the Underworld and give them Nectar.", effect: "Gain a random Chaos blessing; replaces itself every 8 encounters." },
+    uk: { name: "Трансцендентний Ембріон", from: "Первісний Хаос", location: "Підземний світ — Благодать", how: "Отримайте благодать Хаосу під час забігу та дайте йому Нектар.", effect: "Отримуєте випадкову благодать Хаосу; змінюється кожні 8 зустрічей." }
   }
 ];
 
@@ -556,38 +561,31 @@ let filter = 'all';
 let collected = new Set(JSON.parse(localStorage.getItem('hades2_collected') || '[]'));
 
 const tooltip = document.getElementById('tooltip');
-let tooltipTarget = null;
-let tooltipTimeout = null;
 
-function t(key) {
-  const strings = {
-    uk: {
-      title: 'Hades 2 — Трекер Сувенірів',
-      subtitle: 'Натисніть на сувенір щоб відмітити як зібраний',
-      reset: 'Скинути все',
-      progress: (c, t) => `${c} / ${t} зібрано`,
-      how_label: '📍 Як отримати:',
-      collected_badge: '✓ Зібрано',
-      filter_all: 'Всі',
-      filter_pending: 'Не зібрані',
-      filter_collected: 'Зібрані',
-      from_label: 'Від:',
-    },
-    en: {
-      title: 'Hades 2 — Keepsakes Tracker',
-      subtitle: 'Click a keepsake to mark it as collected',
-      reset: 'Reset all',
-      progress: (c, t) => `${c} / ${t} collected`,
-      how_label: '📍 How to get:',
-      collected_badge: '✓ Collected',
-      filter_all: 'All',
-      filter_pending: 'Not collected',
-      filter_collected: 'Collected',
-      from_label: 'From:',
-    }
-  };
-  return strings[lang][key];
-}
+const STRINGS = {
+  uk: {
+    title: 'Hades 2 — Трекер Сувенірів',
+    subtitle: 'Натисніть на сувенір щоб відмітити як зібраний',
+    reset: 'Скинути все',
+    progress: (c, t) => `${c} / ${t} зібрано`,
+    how_label: '📍 Як отримати:',
+    collected_badge: '✓ Зібрано',
+    f_all: 'Всі', f_pending: 'Не зібрані', f_collected: 'Зібрані',
+    from_label: 'Від:', confirm_reset: 'Скинути всі відмітки?'
+  },
+  en: {
+    title: 'Hades 2 — Keepsakes Tracker',
+    subtitle: 'Click a keepsake to mark it as collected',
+    reset: 'Reset all',
+    progress: (c, t) => `${c} / ${t} collected`,
+    how_label: '📍 How to get:',
+    collected_badge: '✓ Collected',
+    f_all: 'All', f_pending: 'Not collected', f_collected: 'Collected',
+    from_label: 'From:', confirm_reset: 'Reset all marks?'
+  }
+};
+
+function s(key) { return STRINGS[lang][key]; }
 
 function saveCollected() {
   localStorage.setItem('hades2_collected', JSON.stringify([...collected]));
@@ -596,18 +594,14 @@ function saveCollected() {
 function updateProgress() {
   const total = KEEPSAKES.length;
   const count = collected.size;
-  const pct = (count / total) * 100;
-  document.getElementById('progressBar').style.width = pct + '%';
-  document.getElementById('progressLabel').textContent = t('progress')(count, total);
+  document.getElementById('progressBar').style.width = (count / total * 100) + '%';
+  document.getElementById('progressLabel').textContent = s('progress')(count, total);
 }
 
 function applyFilter() {
   document.querySelectorAll('.card').forEach(card => {
-    const id = card.dataset.id;
-    const isCollected = collected.has(id);
-    let show = true;
-    if (filter === 'collected') show = isCollected;
-    if (filter === 'pending') show = !isCollected;
+    const isC = collected.has(card.dataset.id);
+    let show = filter === 'all' || (filter === 'collected' && isC) || (filter === 'pending' && !isC);
     card.classList.toggle('hidden', !show);
   });
 }
@@ -617,86 +611,72 @@ function renderGrid() {
   grid.innerHTML = '';
   KEEPSAKES.forEach(k => {
     const d = k[lang];
-    const isCollected = collected.has(k.id);
+    const isC = collected.has(k.id);
     const card = document.createElement('div');
-    card.className = 'card' + (isCollected ? ' collected' : '');
+    card.className = 'card' + (isC ? ' collected' : '');
     card.dataset.id = k.id;
-
     card.innerHTML = `
       <span class="check-mark">✓</span>
-      <div class="card-icon">${k.icon}</div>
-      <div class="card-name">${d.name}</div>
-      <div class="card-from">${d.from}</div>
-      <div class="stars">
-        <div class="star"></div><div class="star"></div><div class="star"></div>
+      <div class="card-img-wrap">
+        <img class="card-img" src="${k.img}" alt="${d.name}" loading="lazy" />
       </div>
+      <div class="card-name">${d.name}</div>
+      <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div></div>
     `;
-
     card.addEventListener('click', () => toggleCard(k.id));
-    card.addEventListener('mouseenter', (e) => showTooltip(e, k));
-    card.addEventListener('mousemove', (e) => moveTooltip(e));
-    card.addEventListener('mouseleave', () => hideTooltip());
-
+    card.addEventListener('mouseenter', e => showTooltip(e, k));
+    card.addEventListener('mousemove', e => moveTooltip(e));
+    card.addEventListener('mouseleave', hideTooltip);
     grid.appendChild(card);
   });
   applyFilter();
 }
 
 function toggleCard(id) {
-  if (collected.has(id)) {
-    collected.delete(id);
-  } else {
-    collected.add(id);
-  }
+  collected.has(id) ? collected.delete(id) : collected.add(id);
   saveCollected();
-  const card = document.querySelector(`.card[data-id="${id}"]`);
-  if (card) card.classList.toggle('collected', collected.has(id));
+  document.querySelector(`.card[data-id="${id}"]`)?.classList.toggle('collected', collected.has(id));
   updateProgress();
   applyFilter();
 }
 
 function showTooltip(e, k) {
   const d = k[lang];
-  const isCollected = collected.has(k.id);
-
-  document.getElementById('tt-name').textContent = `${k.icon} ${d.name}`;
-  document.getElementById('tt-from').textContent = `${t('from_label')} ${d.from} — ${d.location}`;
-  document.getElementById('tt-badge').innerHTML = isCollected
-    ? `<span class="tooltip-collected-badge">${t('collected_badge')}</span>`
-    : '';
+  const isC = collected.has(k.id);
+  document.getElementById('tt-img').src = k.img;
+  document.getElementById('tt-img').alt = d.name;
+  document.getElementById('tt-name').textContent = d.name;
+  document.getElementById('tt-from').textContent = `${s('from_label')} ${d.from} — ${d.location}`;
+  document.getElementById('tt-badge').innerHTML = isC ? `<div class="tooltip-badge">${s('collected_badge')}</div>` : '';
   document.getElementById('tt-effect').textContent = d.effect;
-  document.getElementById('tt-how').innerHTML = `<strong>${t('how_label')}</strong> ${d.how}`;
-
+  document.getElementById('tt-how').innerHTML = `<strong>${s('how_label')}</strong> ${d.how}`;
   moveTooltip(e);
   tooltip.classList.add('visible');
 }
 
 function moveTooltip(e) {
-  const tw = 280, th = 200;
+  const tw = 290, th = 220;
   const vw = window.innerWidth, vh = window.innerHeight;
-  let x = e.clientX + 16;
-  let y = e.clientY + 16;
+  let x = e.clientX + 16, y = e.clientY + 16;
   if (x + tw > vw - 8) x = e.clientX - tw - 16;
   if (y + th > vh - 8) y = e.clientY - th - 16;
   tooltip.style.left = x + 'px';
   tooltip.style.top = y + 'px';
 }
 
-function hideTooltip() {
-  tooltip.classList.remove('visible');
-}
+function hideTooltip() { tooltip.classList.remove('visible'); }
 
 function setLang(l) {
   lang = l;
   document.documentElement.lang = l;
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
   document.querySelector(`.lang-btn[onclick="setLang('${l}')"]`).classList.add('active');
-  document.getElementById('title').textContent = t('title');
-  document.getElementById('subtitle').textContent = t('subtitle');
-  document.getElementById('btnReset').textContent = t('reset');
-  document.getElementById('f-all').textContent = t('filter_all');
-  document.getElementById('f-pending').textContent = t('filter_pending');
-  document.getElementById('f-collected').textContent = t('filter_collected');
+  document.getElementById('title').textContent = s('title');
+  document.getElementById('subtitle').textContent = s('subtitle');
+  document.getElementById('btnReset').textContent = s('reset');
+  document.getElementById('f-all').textContent = s('f_all');
+  document.getElementById('f-pending').textContent = s('f_pending');
+  document.getElementById('f-collected').textContent = s('f_collected');
   updateProgress();
   renderGrid();
 }
@@ -709,7 +689,7 @@ function setFilter(f) {
 }
 
 function resetAll() {
-  if (!confirm(lang === 'uk' ? 'Скинути всі відмітки?' : 'Reset all marks?')) return;
+  if (!confirm(s('confirm_reset'))) return;
   collected.clear();
   saveCollected();
   document.querySelectorAll('.card').forEach(c => c.classList.remove('collected'));
@@ -717,7 +697,6 @@ function resetAll() {
   applyFilter();
 }
 
-// Init
 renderGrid();
 updateProgress();
 </script>
