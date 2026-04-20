@@ -233,6 +233,14 @@
 
     .card.collected .card-name { color: #7dcea0; }
 
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+    }
+
     .stars {
       display: flex;
       gap: 2px;
@@ -247,6 +255,18 @@
     }
 
     .card.collected .star { background: var(--star-active); }
+
+    .card-sym {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      flex-shrink: 0;
+      opacity: 0.85;
+      transition: opacity 0.2s;
+    }
+
+    .card:hover .card-sym { opacity: 1; }
+    .card.collected .card-sym { opacity: 1; }
 
     .check-mark {
       position: absolute;
@@ -387,170 +407,192 @@
 
 <script>
 const IMG = 'https://cdn.mobalytics.gg/cdn-cgi/image/format=auto,width=128,height=128/assets/hades-2/images/keepsakes/';
+const GV = 'https://img-hades-2.game-vault.net/thumb/';
+const FX = 'https://hades2.wiki.fextralife.com/file/Hades-2/';
+
+const SYM = {
+  hecate:      FX+'hecate-boon-homepage-icon-hades-2-wiki-guide.png',
+  hermes:      GV+'b/bd/Hermes_Boons.png/60px-Hermes_Boons.png',
+  artemis:     GV+'2/2d/Artemis_Boons.png/60px-Artemis_Boons.png',
+  selene:      GV+'8/88/Selene_Boons.png/60px-Selene_Boons.png',
+  zeus:        GV+'3/34/Zeus_Boons.png/60px-Zeus_Boons.png',
+  hera:        GV+'2/25/Hera_Boons.png/60px-Hera_Boons.png',
+  poseidon:    GV+'4/4e/Poseidon_Boons.png/60px-Poseidon_Boons.png',
+  demeter:     GV+'2/27/Demeter_Boons.png/60px-Demeter_Boons.png',
+  apollo:      GV+'5/55/Apollo_Boons.png/60px-Apollo_Boons.png',
+  aphrodite:   GV+'1/10/Aphrodite_Boons.png/60px-Aphrodite_Boons.png',
+  hephaestus:  GV+'1/13/Hephaestus_Boons.png/60px-Hephaestus_Boons.png',
+  hestia:      GV+'2/21/Hestia_Boons.png/60px-Hestia_Boons.png',
+  ares:        'https://static1.fextralifeimages.com/wordpress/wp-content/uploads/file/Hades-2/boon-symbol-ares-hades-2-wiki-guide-50px-min.png',
+  athena:      FX+'athena-boon-homepage-icon-hades-2-wiki-guide.png',
+  dionysus:    FX+'dionysus-boon-homepage-icon-hades-2-wiki-guide.png',
+  chaos:       GV+'4/41/Chaos_Boons.png/60px-Chaos_Boons.png',
+  hades_perse: FX+'hades-and-persephone-boon-homepage-icon-hades-2-wiki-guide.png',
+};
 
 const KEEPSAKES = [
   {
-    id: "silver_wheel", img: IMG+"silver-wheel.webp",
+    id: "silver_wheel", img: IMG+"silver-wheel.webp", sym: SYM.hecate,
     en: { name: "Silver Wheel", from: "Hecate", location: "Crossroads", how: "Talk to Hecate at the Crossroads and give her Nectar to build relationship.", effect: "Gain +50/75/100/150 Max Magick this night." },
     uk: { name: "Срібне Колесо", from: "Геката", location: "Перехрестя", how: "Поговоріть з Гекатою на Перехресті та дайте їй Нектар.", effect: "Отримати +50/75/100/150 до макс. Маджику цієї ночі." }
   },
   {
-    id: "knuckle_bones", img: IMG+"knuckle-bones.webp",
+    id: "knuckle_bones", img: IMG+"knuckle-bones.webp", sym: null,
     en: { name: "Knuckle Bones", from: "Odysseus", location: "Crossroads", how: "Give Nectar to Odysseus at the Crossroads.", effect: "Reduces guardian health by 5–25% and decreases damage taken." },
     uk: { name: "Кісточки", from: "Одіссей", location: "Перехрестя", how: "Дайте Нектар Одіссею на Перехресті.", effect: "Зменшує здоров'я охоронця на 5–25% і знижує отримуваний урон." }
   },
   {
-    id: "luckier_tooth", img: IMG+"luckier-tooth.webp",
+    id: "luckier_tooth", img: IMG+"luckier-tooth.webp", sym: null,
     en: { name: "Luckier Tooth", from: "Schelemeus", location: "Crossroads", how: "Give Nectar to Schelemeus at the Crossroads.", effect: "Auto-restore up to 151 Life once per run after falling to 0." },
     uk: { name: "Щасливий Зуб", from: "Шелемей", location: "Перехрестя", how: "Дайте Нектар Шелемею на Перехресті.", effect: "Автоматично відновлює до 151 HP один раз за забіг при смерті." }
   },
   {
-    id: "ghost_onion", img: IMG+"ghost-onion.webp",
+    id: "ghost_onion", img: IMG+"ghost-onion.webp", sym: null,
     en: { name: "Ghost Onion", from: "Dora", location: "Crossroads", how: "Give Nectar to Dora (the ghost) at the Crossroads.", effect: "Fully restore Life upon exiting locations (150 max healing total)." },
     uk: { name: "Примарна Цибулина", from: "Дора", location: "Перехрестя", how: "Дайте Нектар Дорі (привиду) на Перехресті.", effect: "Повністю відновлює HP при виході з локацій (до 150 загального)." }
   },
   {
-    id: "evil_eye", img: IMG+"evil-eye.webp",
+    id: "evil_eye", img: IMG+"evil-eye.webp", sym: null,
     en: { name: "Evil Eye", from: "Nemesis", location: "Crossroads", how: "Give Nectar to Nemesis at the Crossroads.", effect: "Deal 20–40% more damage to the last foe that defeated you." },
     uk: { name: "Зле Око", from: "Немесіда", location: "Перехрестя", how: "Дайте Нектар Немесіді на Перехресті.", effect: "Наносить на 20–40% більше шкоди ворогу, що вас переміг." }
   },
   {
-    id: "gold_purse", img: IMG+"gold-purse.webp",
+    id: "gold_purse", img: IMG+"gold-purse.webp", sym: null,
     en: { name: "Gold Purse", from: "Charon", location: "Charon's Shop", how: "Give Nectar to Charon in his shop or spend Gold regularly.", effect: "Gain +100/125/150/200 Gold Crowns this night." },
     uk: { name: "Золотий Гаманець", from: "Харон", location: "Крамниця Харона", how: "Дайте Нектар Харону в його крамниці або регулярно витрачайте золото.", effect: "Отримати +100/125/150/200 Золотих Корон цієї ночі." }
   },
   {
-    id: "engraved_pin", img: IMG+"engraved-pin.webp",
+    id: "engraved_pin", img: IMG+"engraved-pin.webp", sym: null,
     en: { name: "Engraved Pin", from: "Moros", location: "Crossroads (post-incantation)", how: "Unlock Moros via the Altar of Ashes incantation, then give him Nectar.", effect: "Become Doomed on first 0 HP; clear Doom for up to 90 healing." },
     uk: { name: "Гравірована Шпилька", from: "Морос", location: "Перехрестя (після заклинання)", how: "Розблокуйте Мороса через Вівтар Попелу, потім дайте йому Нектар.", effect: "При першому 0 HP стаєте Прокляті; знімаючи прокляття — до 90 HP." }
   },
   {
-    id: "discordant_bell", img: IMG+"discordant-bell.webp",
+    id: "discordant_bell", img: IMG+"discordant-bell.webp", sym: null,
     en: { name: "Discordant Bell", from: "Eris", location: "Crossroads", how: "Give Nectar to Eris at the Crossroads.", effect: "Gain a damage bonus but take equivalent increased damage in return." },
     uk: { name: "Дзвін Розбрату", from: "Еріда", location: "Перехрестя", how: "Дайте Нектар Єриді на Перехресті.", effect: "Бонус до шкоди, але й самі отримуєте більше шкоди." }
   },
   {
-    id: "metallic_droplet", img: IMG+"metallic-droplet.webp",
+    id: "metallic_droplet", img: IMG+"metallic-droplet.webp", sym: SYM.hermes,
     en: { name: "Metallic Droplet", from: "Hermes", location: "Boon encounter (Erebus)", how: "Receive Hermes's boon during a run to meet and give him Nectar.", effect: "You move, strike, and channel 20% faster for 400 seconds." },
     uk: { name: "Металева Крапля", from: "Гермес", location: "Благодать (Ереб)", how: "Отримайте благодать Гермеса під час забігу та дайте йому Нектар.", effect: "Ви рухаєтеся, атакуєте та концентруєтеся на 20% швидше протягом 400 с." }
   },
   {
-    id: "white_antler", img: IMG+"white-antler.webp",
+    id: "white_antler", img: IMG+"white-antler.webp", sym: SYM.artemis,
     en: { name: "White Antler", from: "Artemis", location: "Erebus — Random Encounter", how: "Encounter Artemis randomly in Erebus and give her Nectar.", effect: "Gain 20–50% crit damage but your max Life is limited to 30." },
     uk: { name: "Біле Роги", from: "Артеміда", location: "Ереб — Випадкова зустріч", how: "Зустрічайте Артеміду випадково в Еребі та давайте їй Нектар.", effect: "Крит-шкода +20–50%, але макс. здоров'я обмежене 30 одиницями." }
   },
   {
-    id: "moon_beam", img: IMG+"moon-beam.webp",
+    id: "moon_beam", img: IMG+"moon-beam.webp", sym: SYM.selene,
     en: { name: "Moon Beam", from: "Selene", location: "Boon encounter", how: "Receive Selene's boon during a run and give her Nectar.", effect: "Path of Stars grants 3–7 extra boon upgrades." },
     uk: { name: "Місячний Промінь", from: "Селена", location: "Благодать", how: "Отримайте благодать Селени під час забігу та дайте їй Нектар.", effect: "Шлях Зірок надає на 3–7 додаткових покращень благодатей." }
   },
   {
-    id: "cloud_bangle", img: IMG+"cloud-bangle.webp",
+    id: "cloud_bangle", img: IMG+"cloud-bangle.webp", sym: SYM.zeus,
     en: { name: "Cloud Bangle", from: "Zeus", location: "Boon encounter", how: "Receive Zeus's boon during a run and give him Nectar.", effect: "Rarify common/rare/epic Zeus blessings once this run." },
     uk: { name: "Хмарний Браслет", from: "Зевс", location: "Благодать", how: "Отримайте благодать Зевса під час забігу та дайте йому Нектар.", effect: "Підвищує рарітет благодатей Зевса один раз за забіг." }
   },
   {
-    id: "iridescent_fan", img: IMG+"iridescent-fan.webp",
+    id: "iridescent_fan", img: IMG+"iridescent-fan.webp", sym: SYM.hera,
     en: { name: "Iridescent Fan", from: "Hera", location: "Boon encounter (Surface)", how: "Receive Hera's boon during surface runs and give her Nectar.", effect: "Rarify Hera's blessings once this run." },
     uk: { name: "Переливчастий Віяло", from: "Гера", location: "Благодать (Поверхня)", how: "Отримайте благодать Гери під час забігів на Поверхні та дайте їй Нектар.", effect: "Підвищує рарітет благодатей Гери один раз за забіг." }
   },
   {
-    id: "vivid_sea", img: IMG+"vivid-sea.webp",
+    id: "vivid_sea", img: IMG+"vivid-sea.webp", sym: SYM.poseidon,
     en: { name: "Vivid Sea", from: "Poseidon", location: "Boon encounter (Surface)", how: "Receive Poseidon's boon during surface runs and give him Nectar.", effect: "Rarify Poseidon's blessings once this run." },
     uk: { name: "Яскраве Море", from: "Посейдон", location: "Благодать (Поверхня)", how: "Отримайте благодать Посейдона під час забігів на Поверхні та дайте йому Нектар.", effect: "Підвищує рарітет благодатей Посейдона один раз за забіг." }
   },
   {
-    id: "barley_sheaf", img: IMG+"barely-sheaf.webp",
+    id: "barley_sheaf", img: IMG+"barely-sheaf.webp", sym: SYM.demeter,
     en: { name: "Barley Sheaf", from: "Demeter", location: "Boon encounter (Surface)", how: "Receive Demeter's boon during surface runs and give her Nectar.", effect: "Rarify Demeter's blessings once this run." },
     uk: { name: "Снопик Ячменю", from: "Деметра", location: "Благодать (Поверхня)", how: "Отримайте благодать Деметри під час забігів на Поверхні та дайте їй Нектар.", effect: "Підвищує рарітет благодатей Деметри один раз за забіг." }
   },
   {
-    id: "harmonic_photon", img: IMG+"harmonic-photon.webp",
+    id: "harmonic_photon", img: IMG+"harmonic-photon.webp", sym: SYM.apollo,
     en: { name: "Harmonic Photon", from: "Apollo", location: "Boon encounter (Surface)", how: "Receive Apollo's boon during surface runs and give him Nectar.", effect: "Rarify Apollo's blessings once this run." },
     uk: { name: "Гармонійний Фотон", from: "Аполлон", location: "Благодать (Поверхня)", how: "Отримайте благодать Аполлона під час забігів на Поверхні та дайте йому Нектар.", effect: "Підвищує рарітет благодатей Аполлона один раз за забіг." }
   },
   {
-    id: "beautiful_mirror", img: IMG+"beautiful-mirror.webp",
+    id: "beautiful_mirror", img: IMG+"beautiful-mirror.webp", sym: SYM.aphrodite,
     en: { name: "Beautiful Mirror", from: "Aphrodite", location: "Boon encounter (Surface)", how: "Receive Aphrodite's boon during surface runs and give her Nectar.", effect: "Rarify Aphrodite's blessings once this run." },
     uk: { name: "Чарівне Дзеркало", from: "Афродіта", location: "Благодать (Поверхня)", how: "Отримайте благодать Афродіти під час забігів на Поверхні та дайте їй Нектар.", effect: "Підвищує рарітет благодатей Афродіти один раз за забіг." }
   },
   {
-    id: "adamant_shard", img: IMG+"adamant-shard.webp",
+    id: "adamant_shard", img: IMG+"adamant-shard.webp", sym: SYM.hephaestus,
     en: { name: "Adamant Shard", from: "Hephaestus", location: "Boon encounter (Surface)", how: "Receive Hephaestus's boon during surface runs and give him Nectar.", effect: "Rarify Hephaestus's blessings once this run." },
     uk: { name: "Адамантовий Уламок", from: "Гефест", location: "Благодать (Поверхня)", how: "Отримайте благодать Гефеста під час забігів на Поверхні та дайте йому Нектар.", effect: "Підвищує рарітет благодатей Гефеста один раз за забіг." }
   },
   {
-    id: "everlasting_ember", img: IMG+"everlasting-ember.webp",
+    id: "everlasting_ember", img: IMG+"everlasting-ember.webp", sym: SYM.hestia,
     en: { name: "Everlasting Ember", from: "Hestia", location: "Boon encounter (Surface)", how: "Receive Hestia's boon during surface runs and give her Nectar.", effect: "Rarify Hestia's blessings once this run." },
     uk: { name: "Вічний Жар", from: "Гестія", location: "Благодать (Поверхня)", how: "Отримайте благодать Гестії під час забігів на Поверхні та дайте їй Нектар.", effect: "Підвищує рарітет благодатей Гестії один раз за забіг." }
   },
   {
-    id: "sword_hilt", img: IMG+"sword-hilt.webp",
+    id: "sword_hilt", img: IMG+"sword-hilt.webp", sym: SYM.ares,
     en: { name: "Sword Hilt", from: "Ares", location: "Boon encounter (Surface)", how: "Receive Ares's boon during surface runs and give him Nectar.", effect: "Rarify Ares's blessings once this run." },
     uk: { name: "Руків'я Меча", from: "Арес", location: "Благодать (Поверхня)", how: "Отримайте благодать Ареса під час забігів на Поверхні та дайте йому Нектар.", effect: "Підвищує рарітет благодатей Ареса один раз за забіг." }
   },
   {
-    id: "gorgon_amulet", img: IMG+"gorgon-amulet.webp",
+    id: "gorgon_amulet", img: IMG+"gorgon-amulet.webp", sym: SYM.athena,
     en: { name: "Gorgon Amulet", from: "Athena", location: "Boon encounter (Surface)", how: "Receive Athena's boon during surface runs and give her Nectar.", effect: "Athena appears once with at least a common boon when you have no defense boon." },
     uk: { name: "Амулет Горгони", from: "Афіна", location: "Благодать (Поверхня)", how: "Отримайте благодать Афіни під час забігів на Поверхні та дайте їй Нектар.", effect: "Афіна з'явиться раз з захисною благодаттю, якщо у вас її немає." }
   },
   {
-    id: "fig_leaf", img: IMG+"fig-leaf.webp",
+    id: "fig_leaf", img: IMG+"fig-leaf.webp", sym: SYM.dionysus,
     en: { name: "Fig Leaf", from: "Dionysus", location: "Boon encounter (Surface)", how: "Receive Dionysus's boon during surface runs and give him Nectar.", effect: "A single encounter in 1/2/3/4 region(s) may be free of enemies." },
     uk: { name: "Листок Інжиру", from: "Діоніс", location: "Благодать (Поверхня)", how: "Отримайте благодать Діоніса під час забігів на Поверхні та дайте йому Нектар.", effect: "Одна кімната в 1/2/3/4 регіонах може бути вільна від ворогів." }
   },
   {
-    id: "silken_sash", img: IMG+"silken-sash.webp",
+    id: "silken_sash", img: IMG+"silken-sash.webp", sym: null,
     en: { name: "Silken Sash", from: "Arachne", location: "Erebus — Companion Room", how: "Find Arachne's companion room in Erebus and give her Nectar over multiple runs.", effect: "Gain 30 Armor; gain 2–6 additional Armor after each location." },
     uk: { name: "Шовковий Пояс", from: "Арахна", location: "Ереб — Кімната супутника", how: "Знайдіть кімнату супутника Арахни в Еребі та давайте їй Нектар.", effect: "Отримати 30 Броні; після кожної локації +2–6 Броні." }
   },
   {
-    id: "aromatic_phial", img: IMG+"aromatic-phial.webp",
+    id: "aromatic_phial", img: IMG+"aromatic-phial.webp", sym: null,
     en: { name: "Aromatic Phial", from: "Narcissus", location: "Oceanus — Companion Room", how: "Find Narcissus's companion room in Oceanus and give him Nectar.", effect: "Fountains restore 15% more Life; turn one boon to rare or epic." },
     uk: { name: "Ароматична Фіала", from: "Нарцис", location: "Океан — Кімната супутника", how: "Знайдіть кімнату Нарциса в Океані та давайте йому Нектар.", effect: "Фонтани відновлюють на 15% більше; один бун стає рідкісним або епічним." }
   },
   {
-    id: "concave_stone", img: IMG+"concave-stone.webp",
+    id: "concave_stone", img: IMG+"concave-stone.webp", sym: null,
     en: { name: "Concave Stone", from: "Echo", location: "Fields of Mourning — Companion Room", how: "Find Echo's companion room in the Fields of Mourning and give her Nectar.", effect: "25–100% chance to gain a second random boon after selecting one." },
     uk: { name: "Ввігнутий Камінь", from: "Ехо", location: "Поля Скорботи — Кімната супутника", how: "Знайдіть кімнату Ехо на Полях Скорботи та давайте їй Нектар.", effect: "25–100% шанс отримати другий випадковий бун після вибору першого." }
   },
   {
-    id: "lion_fang", img: IMG+"lion-fang.webp",
+    id: "lion_fang", img: IMG+"lion-fang.webp", sym: null,
     en: { name: "Lion Fang", from: "Heracles", location: "City of Ephyra — Random Encounter", how: "Encounter Heracles randomly in the City of Ephyra and give him Nectar.", effect: "Deal 30–70% more damage; lose 5% bonus per encounter." },
     uk: { name: "Ікло Лева", from: "Геракл", location: "Місто Єфіра — Випадкова зустріч", how: "Зустрічайте Геракла випадково в Місті Єфіра та давайте йому Нектар.", effect: "Завдає на 30–70% більше шкоди; -5% бонус за кожну сутичку." }
   },
   {
-    id: "blackened_fleece", img: IMG+"blackened-fleece.webp",
+    id: "blackened_fleece", img: IMG+"blackened-fleece.webp", sym: null,
     en: { name: "Blackened Fleece", from: "Medea", location: "City of Ephyra — Companion Room", how: "Find Medea's companion room in the City of Ephyra and give her Nectar.", effect: "After taking 250 damage, Omega moves deal 20–60% more damage." },
     uk: { name: "Почорніле Руно", from: "Медея", location: "Місто Єфіра — Кімната супутника", how: "Знайдіть кімнату Медеї в Місті Єфіра та давайте їй Нектар.", effect: "Після отримання 250 шкоди, Омега-удари завдають на 20–60% більше." }
   },
   {
-    id: "crystalline_figure", img: IMG+"crystal-figurine.webp",
+    id: "crystalline_figure", img: IMG+"crystal-figurine.webp", sym: null,
     en: { name: "Crystalline Figure", from: "Circe", location: "Rifts of Thessaly — Companion Room", how: "Find Circe's companion room in the Rifts of Thessaly and give her Nectar.", effect: "After the next guardian, activate 2 random Arcana cards." },
     uk: { name: "Кристалева Фігурка", from: "Цирцея", location: "Розломи Фессалії — Кімната супутника", how: "Знайдіть кімнату Цирцеї в Розломах Фессалії та давайте їй Нектар.", effect: "Після наступного охоронця активуються 2 випадкові карти Аркани." }
   },
   {
-    id: "experimental_hammer", img: IMG+"experimental-hammer.webp",
+    id: "experimental_hammer", img: IMG+"experimental-hammer.webp", sym: null,
     en: { name: "Experimental Hammer", from: "Icarus", location: "Rifts of Thessaly / Crossroads", how: "Encounter Icarus in the Rifts of Thessaly or at the Crossroads and give him Nectar.", effect: "Gain a random Daedalus Hammer upgrade lasting 10–30 encounters." },
     uk: { name: "Експериментальний Молот", from: "Ікар", location: "Розломи Фессалії / Перехрестя", how: "Зустріньте Ікара в Розломах Фессалії або на Перехресті та дайте йому Нектар.", effect: "Отримуєте випадкове покращення Молота Дедала на 10–30 сутичок." }
   },
   {
-    id: "jeweled_pom", img: IMG+"jeweled-pom-new.webp",
+    id: "jeweled_pom", img: IMG+"jeweled-pom-new.webp", sym: SYM.hades_perse,
     en: { name: "Jeweled Pom", from: "Hades & Persephone", location: "Post-game — Tartarus (Fates' Whim)", how: "Unlock after completing the main story. Available at Fates' Whim in Tartarus.", effect: "At Fates' Whim: gain a random Hades blessing; most boons gain +1–4 levels." },
     uk: { name: "Коштовне Яблуко", from: "Аїд і Персефона", location: "Після фіналу — Тартар (Воля Мойр)", how: "Розблоковується після основного сюжету. Доступно на Волі Мойр у Тартарі.", effect: "На Волі Мойр: отримуєте благодать Аїда; більшість бунів +1–4 рівні." }
   },
   {
-    id: "calling_card", img: IMG+"calling-card-new.webp",
+    id: "calling_card", img: IMG+"calling-card-new.webp", sym: null,
     en: { name: "Calling Card", from: "Zagreus", location: "Post-game (defeat Zagreus twice)", how: "Defeat Zagreus 2 times in post-game encounters.", effect: "At Fates' Whim: rarify Olympian blessings up to 8 times." },
     uk: { name: "Візитна Картка", from: "Загрей", location: "Після фіналу (перемогти Загрея двічі)", how: "Переможіть Загрея 2 рази у post-game зустрічах.", effect: "На Волі Мойр: підвищує рарітет олімпійських благодатей до 8 разів." }
   },
   {
-    id: "time_piece", img: IMG+"time-piece-new.webp",
+    id: "time_piece", img: IMG+"time-piece-new.webp", sym: null,
     en: { name: "Time Piece", from: "Chronos", location: "Pre-Oceanus (first meeting spot)", how: "Meet Chronos at his first encounter before the Oceanus region and give him Nectar.", effect: "At Fates' Whim: purge rewards for Gold Crowns up to 5 times." },
     uk: { name: "Годинниковий Механізм", from: "Хронос", location: "До Океану (перша точка зустрічі)", how: "Зустрічайте Хроноса в першій локації до регіону Океану та дайте йому Нектар.", effect: "На Волі Мойр: скидає нагороди за Золоті Корони до 5 разів." }
   },
   {
-    id: "transcendent_embryo", img: IMG+"transcendent-embryo.webp",
+    id: "transcendent_embryo", img: IMG+"transcendent-embryo.webp", sym: SYM.chaos,
     en: { name: "Transcendent Embryo", from: "Primordial Chaos", location: "Underworld — Boon encounter", how: "Receive Chaos's boon during a run in the Underworld and give them Nectar.", effect: "Gain a random Chaos blessing; replaces itself every 8 encounters." },
     uk: { name: "Трансцендентний Ембріон", from: "Первісний Хаос", location: "Підземний світ — Благодать", how: "Отримайте благодать Хаосу під час забігу та дайте йому Нектар.", effect: "Отримуєте випадкову благодать Хаосу; змінюється кожні 8 зустрічей." }
   }
@@ -615,13 +657,19 @@ function renderGrid() {
     const card = document.createElement('div');
     card.className = 'card' + (isC ? ' collected' : '');
     card.dataset.id = k.id;
+    const symHtml = k.sym
+      ? `<img class="card-sym" src="${k.sym}" alt="" loading="lazy" onerror="this.style.display='none'" />`
+      : '';
     card.innerHTML = `
       <span class="check-mark">✓</span>
       <div class="card-img-wrap">
         <img class="card-img" src="${k.img}" alt="${d.name}" loading="lazy" />
       </div>
       <div class="card-name">${d.name}</div>
-      <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div></div>
+      <div class="card-bottom">
+        <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div></div>
+        ${symHtml}
+      </div>
     `;
     card.addEventListener('click', () => toggleCard(k.id));
     card.addEventListener('mouseenter', e => showTooltip(e, k));
