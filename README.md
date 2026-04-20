@@ -1,5 +1,29 @@
 # Hades 2 — Keepsakes Tracker
 
+A web tracker for keepsakes in **Hades II**.
+
+## Features
+
+- All keepsakes displayed as cards with icons
+- Mark collected keepsakes — click a card to toggle it as collected (saved in `localStorage`)
+- Set upgrade level for each keepsake (1–3 stars)
+- Filter by: all / collected / not collected
+- Progress counter: how many keepsakes collected out of total
+- Dark theme styled after the game with purple and gold accents
+- Deity symbols shown at the bottom of god keepsake cards
+
+## Tech
+
+Plain HTML + CSS + JS, no dependencies. Single `index.html` file.
+
+## Live
+
+GitHub Pages: **https://vasjeni.github.io/hades2-keepsakes-tracker/**
+
+---
+
+# Hades 2 — Трекер сувенірів
+
 Веб-трекер сувенірів (keepsakes) для гри **Hades II**.
 
 ## Що тут є
@@ -18,4 +42,4 @@
 
 ## Посилання
 
-Живий застосунок на GitHub Pages: **https://vasjeni.github.io/hades2-keepsakes-tracker/**
+GitHub Pages: **https://vasjeni.github.io/hades2-keepsakes-tracker/**
